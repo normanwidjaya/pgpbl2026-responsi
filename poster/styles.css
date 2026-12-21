@@ -1,0 +1,134 @@
+/* ──────────────────────────────────────────────────────────────
+   Poster Spatiora — edisi ilustratif (A3 portrait, 297 × 420 mm)
+   Adaptasi palet dan motif kartu lingkungan: bumi dalam genggaman,
+   bunga kuning, dedaunan, perbukitan, serta kartu pastel yang hangat.
+   ────────────────────────────────────────────────────────────── */
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans_400Regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans_500Medium.ttf") format("truetype");font-weight:500;font-style:normal}
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans_700Bold.ttf") format("truetype");font-weight:700;font-style:normal}
+@font-face{font-family:"Plus Jakarta Sans";src:url("assets/fonts/PlusJakartaSans_800ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal}
+@font-face{font-family:"Archivo Black";src:url("assets/fonts/ArchivoBlack-Regular.ttf") format("truetype");font-weight:400;font-style:normal}
+@font-face{font-family:"Gama Serif";src:url("assets/fonts/Gama-Serif-Regular.otf") format("opentype");font-weight:400;font-style:normal}
+
+:root{
+  --bg:#EDF5DA;
+  --forest:#0E6B52;
+  --forest-deep:#0A5843;
+  --forest-ink:#123E32;
+  --leaf:#64BB70;
+  --lime:#B5DE72;
+  --sun:#FFD052;
+  --ink:#223D33;
+  --muted:#3D6254;
+  --butter:#FFF2BE;
+  --peach:#FFD9C6;
+  --mint:#D8F0DE;
+  --sky:#D9F0F0;
+  --apricot:#FFE3A3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#D6D9C8}
+body{font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+h1,h2,h3,p,figure{margin:0;padding:0}
+img{display:block}
+em{font-style:normal}
+strong{font-weight:700}
+
+@page{size:297mm 420mm;margin:0}
+#poster{
+  position:relative;width:297mm;height:420mm;overflow:hidden;background:var(--bg);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+
+/* ───────────── Kepala bergambar ───────────── */
+.hero{position:relative;width:100%;height:640px}
+.hero-art{position:absolute;left:0;top:0;width:1123px;height:640px;z-index:1;pointer-events:none}
+.topline{position:absolute;z-index:8;top:23px;left:0;width:100%;text-align:center;font-size:15px;line-height:20px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;color:#1E6D55}
+.topline strong{font-weight:800;color:#0B5944;letter-spacing:.11em}
+.topline i{font-style:normal;color:#D9952F;padding:0 8px;font-size:13px;position:relative;top:-1px}
+.title-wrap{position:absolute;z-index:7;left:0;top:45px;width:100%;text-align:center;pointer-events:none}
+h1{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:154px;line-height:.92;letter-spacing:-.004em;color:#0D6A51;text-transform:uppercase}
+.subtitle{margin-top:3px;font-size:17px;line-height:24px;font-weight:800;letter-spacing:.205em;text-transform:uppercase;color:#26775C;padding-left:.205em}
+.globe{position:absolute;z-index:3;left:357px;top:208px;width:409px;height:409px}
+.ribbon{position:absolute;z-index:6;left:50%;top:548px;width:560px;height:78px;transform:translateX(-50%);filter:drop-shadow(0 5px 6px rgba(9,70,54,.19))}
+.ribbon svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ribbon span{position:absolute;left:0;top:0;width:100%;height:66px;display:flex;align-items:center;justify-content:center;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:29px;letter-spacing:.032em;color:#FFFBEA;text-shadow:0 1px 0 rgba(6,66,50,.35);padding-top:2px}
+
+/* ───────────── Kartu isi ───────────── */
+.info{position:relative;z-index:10;width:1027px;margin:-15px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.card{position:relative;border-radius:23px;padding:13px 19px 14px;overflow:hidden}
+.card p{font-size:19.2px;line-height:1.45;letter-spacing:-.002em;color:var(--ink)}
+.card p strong{font-weight:700;color:var(--forest-deep)}
+.card-head{display:flex;align-items:center;gap:8px;height:28px;margin-bottom:7px}
+.card-head .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;font-size:13px;font-weight:800;letter-spacing:.015em;color:#FFF9E8;background:var(--forest);box-shadow:0 2px 0 rgba(9,70,54,.14)}
+.card h2{font-family:"Plus Jakarta Sans",sans-serif;font-size:23.5px;line-height:1.18;font-weight:800;letter-spacing:-.022em;color:var(--forest-deep)}
+.card-latar{background:var(--butter)}
+.card-latar .num{background:#0E6B52}
+.card-tujuan{background:var(--peach)}
+.card-tujuan .num{background:#D96F4B}
+.card-tujuan p + p{margin-top:3px}
+.lead-label{color:#A34825!important}
+
+/* Metode — pita hijau tua */
+.card-metode{grid-column:1/-1;background:linear-gradient(105deg,#0D6A52 0%,#0B614D 55%,#0B5847 100%);padding:13px 23px 16px;color:#F9F7E7}
+.card-metode .card-head{margin-bottom:9px}
+.card-metode .num{background:var(--sun);color:#143D32;box-shadow:none}
+.card-metode h2{color:#FFF9E8}
+.card-metode p{color:#D6EADC;font-size:18.3px;line-height:1.38;margin-top:4px;letter-spacing:-.003em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step-head{display:flex;align-items:center;gap:7px;height:26px}
+.step-head span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;background:#FFD45A;color:#0B5944;font-size:13px;line-height:1;font-weight:800}
+.step h3{font-size:18.7px;line-height:1.2;font-weight:700;letter-spacing:-.012em;color:#FFF9E8}
+.card-metode em{color:#FFE184;font-weight:500}
+
+/* Komponen dan fitur */
+.card-komponen{background:var(--mint)}
+.card-komponen .num{background:#188378}
+.components{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:7px}
+.component h3{display:flex;align-items:center;gap:6px;font-size:18.5px;line-height:1.22;font-weight:800;letter-spacing:-.012em;color:#0C5C4C}
+.component p{font-size:17.4px;line-height:1.36;color:#2E4F44;margin-top:1px;letter-spacing:-.002em}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%}
+.d1{background:#E06C4C}.d2{background:#188A9A}.d3{background:#D79B1F}.d4{background:#178465}.d5{background:#8A66B4}.d6{background:#2C7FC2}
+.nw{white-space:nowrap}
+.arch{margin-top:8px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:5px 10px 6px;border-radius:10px;background:rgba(255,255,255,.55);min-height:47px}
+.arch-label{font-size:10.4px;line-height:1.2;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0F6B52}
+.arch-flow{font-size:14.8px;line-height:1.25;font-weight:500;letter-spacing:-.003em;color:#204A3D;white-space:nowrap}
+
+/* Hasil tampilan */
+.card-hasil{background:var(--sky);padding-bottom:13px}
+.card-hasil .num{background:#168A94}
+.card-hasil .card-head{margin-bottom:7px}
+.card-hasil .card-head small{margin-left:auto;font-size:12px;line-height:1;font-weight:600;letter-spacing:.02em;color:#336E70;white-space:nowrap;padding-top:3px}
+.result{position:relative;width:100%}
+.result .desktop{width:100%;height:auto;border-radius:11px;border:2px solid #0E6B52;box-shadow:0 4px 0 rgba(14,107,82,.16)}
+.result .phone{position:absolute;right:11px;bottom:10px;width:107px;height:226px;object-fit:cover;object-position:center top;border:3px solid #F8F5DE;border-radius:15px;box-shadow:0 5px 12px rgba(15,61,48,.3);background:#0D3B2F}
+
+/* Kesimpulan */
+.card-kesimpulan{grid-column:1/-1;background:var(--apricot);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:17px;padding:12px 21px 13px}
+.card-kesimpulan .card-head{margin-bottom:0;height:auto;white-space:nowrap}
+.card-kesimpulan .num{background:#0E6B52}
+.card-kesimpulan h2{font-size:23px}
+.card-kesimpulan p{font-size:19px;line-height:1.43;color:#233D32}
+.card-kesimpulan p strong{color:#0C5A47}
+
+/* ───────────── Kaki hijau tua ───────────── */
+.site-footer{position:absolute;z-index:12;left:0;bottom:0;width:100%;background:linear-gradient(108deg,#0D6A52 0%,#0B614D 58%,#0A5847 100%);color:#F7F5DF;border-radius:38px 38px 0 0;padding:11px 48px 8px}
+.footer-main{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ugm-lockup{display:flex;align-items:center;gap:12px;flex:none}
+.ugm-emblem{width:54px;height:56px;object-fit:contain;flex:none}
+.ugm-text{display:flex;flex-direction:column;justify-content:center}
+.ugm-name,.ugm-program{font-family:"Gama Serif",Georgia,serif;font-weight:400;text-transform:uppercase;color:#FFF4C9;white-space:nowrap}
+.ugm-name{font-size:32px;line-height:1.03;letter-spacing:.012em}
+.ugm-program{font-size:21px;line-height:1.16;letter-spacing:.085em;color:#F8D66C;margin-top:2px}
+.tools{flex:none;text-align:right}
+.tools-caption{font-size:11.5px;line-height:1.1;font-weight:700;letter-spacing:.145em;text-transform:uppercase;color:#B9DEC7;margin-bottom:4px;padding-right:2px}
+.tools-row{display:flex;align-items:center;justify-content:flex-end;gap:15px}
+.tool{display:flex;align-items:center;gap:7px;text-align:left}
+.tool-icon{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#FFF9E8;box-shadow:0 2px 0 rgba(4,45,33,.22)}
+.tool-icon img{display:block;object-fit:contain}
+.tool:nth-child(1) .tool-icon img{width:27px;height:27px}
+.tool:nth-child(2) .tool-icon img{width:30px;height:28px}
+.tool:nth-child(3) .tool-icon img{width:29px;height:29px}
+.tool-name{font-size:14.1px;line-height:1.13;font-weight:700;letter-spacing:-.006em;color:#FFFBEA;white-space:nowrap}
+.credit{margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,246,207,.22);font-size:10.7px;line-height:1.25;font-weight:400;letter-spacing:.004em;color:#C7E1D2;text-align:center;white-space:nowrap}
+.credit span{color:#F5CD69;padding:0 4px}

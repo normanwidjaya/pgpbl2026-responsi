@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1123, initial-scale=1">
+  <title>Poster Spatiora - Norman Addie Widjaya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="poster">
+    <!-- ── Kepala bergambar: bumi dalam genggaman, bunga, dan dedaunan ── -->
+    <header class="hero">
+      <img class="hero-art" src="assets/hero-art.svg" alt="">
+      <div class="topline">Responsi Praktikum PGPBL <i>•</i> <strong>Norman Addie Widjaya</strong> <i>•</i> NIM 24/535102/SV/24150</div>
+      <div class="title-wrap">
+        <h1>Spatiora</h1>
+        <div class="subtitle">Ruang kerja pemetaan lapangan</div>
+      </div>
+      <img class="globe" src="assets/globe.svg" alt="Ilustrasi bola bumi berpusat di Asia Tenggara dan Indonesia">
+      <div class="ribbon" aria-label="Peta yang bekerja">
+        <svg viewBox="0 0 560 78" aria-hidden="true">
+          <path d="M50 18 L7 27 L25 42 L9 61 L68 54 Z" fill="#09513F"/>
+          <path d="M510 18 L553 27 L535 42 L551 61 L492 54 Z" fill="#09513F"/>
+          <path d="M50 16 Q280 25 510 16 L492 66 Q280 74 68 66 Z" fill="#0D6A52"/>
+          <path d="M50 16 Q280 25 510 16" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.3"/>
+        </svg>
+        <span>PETA YANG BEKERJA</span>
+      </div>
+    </header>
+
+    <!-- ── Isi poster ── -->
+    <div class="info">
+      <section class="card card-latar">
+        <div class="card-head"><span class="num">01</span><h2>Latar Belakang</h2></div>
+        <p>Pemetaan lapangan sering terpisah dari pengolahan peta digital. <strong>Spatiora</strong> menyatukan pencatatan titik, garis, dan area dalam satu ruang kerja <em>mobile-first</em> yang ringan dan responsif.</p>
+      </section>
+
+      <section class="card card-tujuan">
+        <div class="card-head"><span class="num">02</span><h2>Tujuan dan Manfaat</h2></div>
+        <p><strong class="lead-label">Tujuan.</strong> Menghadirkan ruang kerja <em>mobile-first</em> yang ringan, akurat secara spasial, dan mudah digunakan di lapangan.</p>
+        <p><strong class="lead-label">Manfaat.</strong> Pencatatan lebih cepat, pengukuran otomatis, dan data mudah dipakai bersama.</p>
+      </section>
+
+      <section class="card card-metode">
+        <div class="card-head"><span class="num">03</span><h2>Metode</h2></div>
+        <div class="steps">
+          <div class="step"><div class="step-head"><span>1</span><h3>Rancang alur</h3></div><p>Kebutuhan lapangan diwujudkan menjadi alur <em>mobile-first</em>.</p></div>
+          <div class="step"><div class="step-head"><span>2</span><h3>Bangun antarmuka</h3></div><p>React Native Web, TypeScript strict, dan Leaflet.</p></div>
+          <div class="step"><div class="step-head"><span>3</span><h3>Integrasikan data</h3></div><p>FeatureRepository: penyimpanan lokal atau Firebase RTDB.</p></div>
+          <div class="step"><div class="step-head"><span>4</span><h3>Verifikasi berlapis</h3></div><p>191 uji unit, E2E Playwright, dan Expo Go Android.</p></div>
+        </div>
+      </section>
+
+      <section class="card card-komponen">
+        <div class="card-head"><span class="num">04</span><h2>Komponen dan Fitur</h2></div>
+        <div class="components">
+          <div class="component"><h3><i class="dot d1"></i>Digitasi tiga geometri</h3><p>Titik, garis, area; nama, catatan, warna.</p></div>
+          <div class="component"><h3><i class="dot d2"></i>Pengukuran geodesik</h3><p>Panjang, keliling, luas otomatis.</p></div>
+          <div class="component"><h3><i class="dot d3"></i>Pengelolaan objek</h3><p>Ubah, fokuskan, hapus, atur warna.</p></div>
+          <div class="component"><h3><i class="dot d4"></i>Penyimpanan data</h3><p>Lokal atau Firebase RTDB real-time.</p></div>
+          <div class="component"><h3><i class="dot d5"></i>Peta dan tema</h3><p>OSM/satelit Esri, tema terang–gelap.</p></div>
+          <div class="component"><h3><i class="dot d6"></i>Studi kasus banjir</h3><p>Sukoharjo: 3 layer <span class="nw">baca-saja</span>, 918 poligon.</p></div>
+        </div>
+        <div class="arch"><span class="arch-label">Alur data</span><span class="arch-flow">UI → useFeatureStore → FeatureRepository → penyimpanan</span></div>
+      </section>
+
+      <section class="card card-hasil">
+        <div class="card-head"><span class="num">05</span><h2>Hasil Tampilan</h2><small>tangkapan layar · data demo</small></div>
+        <figure class="result">
+          <img class="desktop" src="assets/01-laptop-workspace.png" alt="Ruang kerja Spatiora di laptop dengan peta Yogyakarta, titik, garis, dan area">
+          <img class="phone" src="assets/08-mobile-mode-gelap-satelit.png" alt="Tampilan Spatiora di ponsel dengan tema gelap dan citra satelit">
+        </figure>
+      </section>
+
+      <section class="card card-kesimpulan">
+        <div class="card-head"><span class="num">06</span><h2>Kesimpulan</h2></div>
+        <p><strong>Spatiora</strong> menyatukan digitasi, pengukuran, pengelolaan, dan sinkronisasi data spasial dalam satu alur <em>mobile-first</em> yang ringan, modular, dan siap dikembangkan.</p>
+      </section>
+    </div>
+
+    <!-- ── Identitas institusi dan perangkat pengembangan ── -->
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="ugm-lockup">
+          <img class="ugm-emblem" src="assets/ugm/Lambang UGM-emas.png" alt="Lambang Universitas Gadjah Mada">
+          <div class="ugm-text">
+            <div class="ugm-name">UNIVERSITAS GADJAH MADA</div>
+            <div class="ugm-program">SISTEM INFORMASI GEOGRAFIS</div>
+          </div>
+        </div>
+        <div class="tools">
+          <div class="tools-caption">Dikembangkan dengan</div>
+          <div class="tools-row">
+            <div class="tool"><span class="tool-icon"><img src="assets/tools/visual-studio-code.svg" alt="Logo Visual Studio Code"></span><span class="tool-name">Visual Studio Code</span></div>
+            <div class="tool"><span class="tool-icon"><img src="assets/tools/firebase-realtime-database.png" alt="Logo Firebase Realtime Database"></span><span class="tool-name">Firebase<br>Realtime Database</span></div>
+            <div class="tool"><span class="tool-icon"><img src="assets/tools/android-studio.svg" alt="Logo Android Studio"></span><span class="tool-name">Android Studio</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="credit">Peta: © OpenStreetMap contributors <span>·</span> Citra satelit: Tiles © Esri — Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community</div>
+    </footer>
+  </main>
+</body>
+</html>

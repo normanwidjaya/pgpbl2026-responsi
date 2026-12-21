@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, shrink-to-fit=no"
+    />
+    <title>%WEB_TITLE%</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F2EFE6" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Spatiora" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- PWA + home-screen metadata. Icons and manifest live in public/. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Apply the saved light/dark theme before first paint (no flash).
+         Keep the key and fallback logic in sync with src/theme/ThemeProvider.tsx. -->
+    <script>
+      (function () {
+        try {
+          var key = 'petakerja:theme:v1';
+          var stored = window.localStorage.getItem(key);
+          var prefersDark =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var mode =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : prefersDark
+                ? 'dark'
+                : 'light';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', mode);
+          root.style.colorScheme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', mode === 'dark' ? '#0B1210' : '#F2EFE6');
+        } catch (error) {
+          /* Storage or matchMedia blocked: the light palette is the default. */
+        }
+      })();
+    </script>
+
+    <!-- Social preview. Replace the relative image URL with your deployed
+         absolute URL before sharing (e.g. https://spatiora.example/og-image.png). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Spatiora" />
+    <meta property="og:title" content="Spatiora Ruang Kerja Pemetaan" />
+    <meta
+      property="og:description"
+      content="Tandai titik, gambar rute, dan batasi wilayah langsung dari peta. Mobile-first, jalan juga di tablet dan laptop."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Spatiora Ruang Kerja Pemetaan" />
+    <meta
+      name="twitter:description"
+      content="Ruang kerja pemetaan mobile-first: titik, garis, area, tersimpan rapi."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript>
+      Spatiora membutuhkan JavaScript. Aktifkan JavaScript di browser Anda,
+      lalu muat ulang halaman ini.
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>

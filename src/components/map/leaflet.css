@@ -1,0 +1,540 @@
+/*
+ * PetaKerja — Leaflet surface overrides.
+ *
+ * Imported by MapCanvas.tsx AFTER `leaflet/dist/leaflet.css`. Every rule is
+ * scoped under `.pk-map` (the root RN Web View; Leaflet also adds
+ * `.leaflet-container` to that same element) so nothing leaks into the app
+ * chrome, sheets, sidebars or modals that sit above the map.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Root, stacking context and basemap
+ * -------------------------------------------------------------------------- */
+
+.pk-map {
+  position: relative;
+  z-index: 0;
+  /* Creates a stacking context: Leaflet's internal z-indexes (400–1000) stay
+     contained, so sibling overlays with z-index >= 0 always sit above it. */
+  isolation: isolate;
+  background-color: var(--pk-map-bg);
+  color: var(--pk-ink);
+  font-family: 'PlusJakartaSans_500Medium', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  overscroll-behavior: contain;
+}
+
+.pk-map.leaflet-container {
+  background: var(--pk-map-bg);
+  font-family: 'PlusJakartaSans_500Medium', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  cursor: grab;
+  /* The canvas owns all pointer gestures (pan / pinch / tap to draw). This
+     prevents browser double-tap zoom, pull-to-refresh and scroll chaining
+     while touching the map. */
+  touch-action: none;
+  outline: none;
+}
+
+/* Basemap-specific grade (tokens live in src/styles/global.css):
+   - streets   : warm, desaturated OpenStreetMap; inverted to an ink map in
+                 dark mode so the roads stay legible without white glare.
+   - satellite : near-natural imagery in light mode, gently dimmed in dark. */
+.pk-map[data-basemap='streets'] .leaflet-tile-pane {
+  background-color: var(--pk-tile-bg-streets);
+  filter: var(--pk-tile-filter-streets);
+}
+
+.pk-map[data-basemap='satellite'] .leaflet-tile-pane {
+  background-color: var(--pk-tile-bg-satellite);
+  filter: var(--pk-tile-filter-satellite);
+}
+
+.pk-map .leaflet-tile {
+  /* Fade tiles in a little more gently than Leaflet's 0.2s default. */
+  transition: opacity 220ms ease;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Cursors
+ * -------------------------------------------------------------------------- */
+
+.pk-map--browse.leaflet-container {
+  cursor: grab;
+}
+
+.pk-map--browse.leaflet-container.leaflet-dragging {
+  cursor: grabbing;
+}
+
+.pk-map--drawing.leaflet-container {
+  cursor: crosshair;
+}
+
+.pk-map--drawing.leaflet-container.leaflet-dragging {
+  cursor: grabbing;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Panes & pointer routing
+ * -------------------------------------------------------------------------- */
+
+/* Non-interactive panes never swallow a tap meant for the map or a feature. */
+.pk-map .pk-pane {
+  pointer-events: none;
+}
+
+.pk-map .pk-pane--casing,
+.pk-map .pk-pane--vector,
+.pk-map .pk-pane--handle,
+.pk-map .pk-pane--draft,
+.pk-map .pk-pane--preview,
+.pk-map .pk-pane--previewCursor {
+  pointer-events: none !important;
+}
+
+/* Browse-mode hit targets: wide invisible strokes / full polygon interiors.
+   (Their panes stay pointer-events:none; the interactive path itself opts in.) */
+.pk-map .pk-pane--hit path.pk-hit {
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pk-map .pk-pane--hit path.pk-hit.pk-hit--area {
+  pointer-events: all;
+}
+
+.pk-map.leaflet-dragging .pk-pane--hit path.pk-hit {
+  cursor: grabbing;
+}
+
+.pk-map .pk-pane--hit path.pk-hit:focus {
+  outline: none;
+}
+
+/* Keyboard focus halo for vector features (CSS overrides SVG presentation
+   attributes, so the invisible hit stroke briefly becomes a soft ring). */
+.pk-map .pk-pane--hit path.pk-hit:focus-visible {
+  stroke: var(--pk-focus-halo);
+  stroke-opacity: 0.18;
+  outline: none;
+}
+
+.pk-map .pk-pane--hit path.pk-hit.pk-hit--area:focus-visible {
+  fill: var(--pk-focus-halo);
+  fill-opacity: 0.055;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Saved vectors: casings, strokes, fills, selection, vertex handles
+ * -------------------------------------------------------------------------- */
+
+.pk-map .pk-casing,
+.pk-map .pk-glow,
+.pk-map .pk-vertex-handle {
+  pointer-events: none !important;
+}
+
+.pk-map .pk-line--selected {
+  filter: drop-shadow(0 2px 2px rgba(10, 35, 28, 0.16));
+}
+
+.pk-map .pk-area--selected {
+  filter: drop-shadow(0 3px 4px rgba(10, 35, 28, 0.14));
+}
+
+.pk-map .pk-vertex-handle {
+  filter: drop-shadow(0 1px 1.5px rgba(10, 35, 28, 0.36));
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Draft geometry + desktop hover preview
+ * -------------------------------------------------------------------------- */
+
+.pk-map .pk-draft-shape,
+.pk-map .pk-draft-casing,
+.pk-map .pk-draft-preview-line,
+.pk-map .pk-draft-preview-closing,
+.pk-map .pk-draft-preview-cursor {
+  pointer-events: none !important;
+}
+
+.pk-map .pk-draft-preview-line,
+.pk-map .pk-draft-preview-closing {
+  filter: drop-shadow(0 1px 1px rgba(10, 35, 28, 0.12));
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Pins (custom divIcon teardrops)
+ * -------------------------------------------------------------------------- */
+
+.pk-map .leaflet-marker-icon.pk-pin {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pk-map .leaflet-marker-icon.pk-pin.leaflet-interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Draw modes: saved pins are pure decoration so taps fall through to the map. */
+.pk-map--drawing .leaflet-marker-icon.pk-pin,
+.pk-map--drawing .leaflet-marker-icon.pk-pin * {
+  pointer-events: none !important;
+  cursor: inherit !important;
+}
+
+.pk-map .pk-pin__shell {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pk-map .pk-pin__button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 40% 40% 45% 45%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.pk-map .pk-pin__button--static {
+  pointer-events: none;
+  cursor: inherit;
+}
+
+.pk-map .pk-pin__visual {
+  position: absolute;
+  inset: 0;
+  display: block;
+  --pk-color: #19654f;
+  pointer-events: none;
+}
+
+/* Soft ground shadow (base) → cream + coloured ground ring (selected). */
+.pk-map .pk-pin__visual::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 25px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(10, 35, 28, 0.24);
+  filter: blur(1.6px);
+  pointer-events: none;
+  transition:
+    transform 170ms ease,
+    background-color 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.pk-map .pk-pin--selected .pk-pin__visual::before {
+  bottom: -4px;
+  width: 37px;
+  height: 16px;
+  background: rgba(255, 253, 247, 0.92);
+  border: 2.5px solid var(--pk-color, #19654f);
+  box-shadow:
+    0 0 0 4px rgba(255, 253, 247, 0.5),
+    0 5px 12px rgba(10, 35, 28, 0.18);
+  filter: none;
+}
+
+.pk-map .pk-pin__svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 93%;
+  filter: drop-shadow(0 3px 2.4px rgba(10, 35, 28, 0.3))
+    drop-shadow(0 1px 1px rgba(10, 35, 28, 0.16));
+  transition:
+    transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 170ms ease;
+  will-change: transform;
+}
+
+.pk-map .pk-pin__gloss {
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pk-map--browse .leaflet-marker-icon.pk-pin.leaflet-interactive:hover .pk-pin__svg {
+    transform: translateY(-2px) scale(1.045);
+    filter: drop-shadow(0 6px 4px rgba(10, 35, 28, 0.26))
+      drop-shadow(0 2px 2px rgba(10, 35, 28, 0.16));
+  }
+
+  .pk-map--browse
+    .leaflet-marker-icon.pk-pin.leaflet-interactive:hover
+    .pk-pin__visual::before {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  .pk-map--browse
+    .leaflet-marker-icon.pk-pin--selected.leaflet-interactive:hover
+    .pk-pin__svg {
+    transform: translateY(-1.5px) scale(1.025);
+  }
+}
+
+.pk-map--browse .pk-pin__button:focus {
+  outline: none;
+}
+
+.pk-map--browse .pk-pin__button:focus-visible .pk-pin__svg {
+  transform: translateY(-2px) scale(1.05);
+  filter: drop-shadow(0 0 1.5px #fffdf7) drop-shadow(0 0 4px var(--pk-forest))
+    drop-shadow(0 0 8px rgba(25, 101, 79, 0.55))
+    drop-shadow(0 3px 2.4px rgba(10, 35, 28, 0.28));
+}
+
+.pk-map--browse .pk-pin__button:focus-visible .pk-pin__visual::before {
+  box-shadow: 0 0 0 5px rgba(217, 234, 155, 0.92);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Numbered draft handles + hover ghost handle
+ * -------------------------------------------------------------------------- */
+
+.pk-map .leaflet-marker-icon.pk-draft-handle-icon {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none !important;
+  cursor: inherit !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.pk-map .pk-draft-handle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fffdf8;
+  color: var(--pk-color, #19654f);
+  border: 2px solid var(--pk-color, #19654f);
+  box-shadow:
+    0 2px 5px rgba(10, 35, 28, 0.26),
+    0 0 0 2px rgba(255, 253, 248, 0.86);
+  font-family: 'PlusJakartaSans_700Bold', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.pk-map .pk-draft-handle__label {
+  display: block;
+  transform: translateY(-0.25px);
+  pointer-events: none;
+}
+
+.pk-map .pk-draft-handle--last {
+  width: 28px;
+  height: 28px;
+  background: var(--pk-color, #19654f);
+  color: #fffdf8;
+  border: 2px solid #fffdf8;
+  box-shadow:
+    0 0 0 2.5px var(--pk-color, #19654f),
+    0 4px 10px rgba(10, 35, 28, 0.32);
+  font-size: 12px;
+}
+
+.pk-map .pk-draft-handle--last::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid var(--pk-color, #19654f);
+  opacity: 0;
+  animation: pk-draft-handle-pulse 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.pk-map .pk-draft-handle--ghost {
+  width: 26px;
+  height: 26px;
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--pk-color, #19654f);
+  border: 2px dashed var(--pk-color, #19654f);
+  box-shadow:
+    0 2px 6px rgba(10, 35, 28, 0.2),
+    0 0 0 2px rgba(255, 253, 248, 0.6);
+  opacity: 0.96;
+  font-size: 10.5px;
+}
+
+.pk-map .pk-draft-handle--ghost::after {
+  display: none;
+}
+
+.pk-map .pk-draft-handle--wide {
+  font-size: 9px;
+  letter-spacing: -0.05em;
+}
+
+@keyframes pk-draft-handle-pulse {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Attribution — small branded cream pill, bottom-left, above the sheet
+ * -------------------------------------------------------------------------- */
+
+.pk-map .leaflet-control-container .leaflet-bottom.leaflet-left {
+  pointer-events: none;
+  /* Keep the credit pill clear of the bottom-right "Tampilan" control.
+     The labelled pill is ~104px wide plus the 12–20px edge gutter. */
+  right: 132px;
+}
+
+.pk-map .leaflet-control-attribution {
+  margin: 0 0 10px 10px;
+  padding: 5px 11px 5px 11px;
+  max-width: calc(100% - 20px);
+  border-radius: 999px;
+  background: var(--pk-attribution-bg);
+  color: var(--pk-ink-soft);
+  font-family: 'PlusJakartaSans_500Medium', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.005em;
+  white-space: normal;
+  box-shadow:
+    0 2px 10px rgba(11, 43, 33, 0.12),
+    0 0 0 1px rgba(11, 43, 33, 0.07);
+  -webkit-backdrop-filter: blur(8px) saturate(1.15);
+  backdrop-filter: blur(8px) saturate(1.15);
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+  transition: margin-bottom 180ms ease;
+}
+
+.pk-map .leaflet-control-attribution::before {
+  content: 'Spatiora · ';
+  color: var(--pk-ink);
+  font-family: 'PlusJakartaSans_800ExtraBold', 'Plus Jakarta Sans', -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.pk-map .leaflet-control-attribution a {
+  color: var(--pk-forest);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pk-map .leaflet-control-attribution a:hover,
+.pk-map .leaflet-control-attribution a:focus-visible {
+  color: var(--pk-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  outline: none;
+}
+
+@media (max-width: 380px) {
+  .pk-map .leaflet-control-attribution {
+    margin: 0 0 8px 8px;
+    padding: 4px 9px;
+    font-size: 9.5px;
+  }
+}
+
+/* On desktop the floating DrawDock (bottom: 20px, ~76px tall) sits over the
+   bottom-centre of the map and would cover the right end of the attribution
+   pill. The map is a sibling underlay, so the credit can't win on z-index —
+   lift it above the dock while a geometry is being drawn. */
+@media (min-width: 1024px) {
+  .pk-map--drawing .leaflet-control-attribution {
+    margin-bottom: 106px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Reduced motion
+ * -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-map .pk-pin__svg,
+  .pk-map .pk-pin__visual::before {
+    transition: none;
+  }
+
+  .pk-map .pk-draft-handle--last::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .pk-map .leaflet-tile {
+    transition: none;
+  }
+
+  .pk-map .leaflet-control-attribution {
+    transition: none;
+  }
+}

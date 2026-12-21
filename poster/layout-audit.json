@@ -1,0 +1,217 @@
+{
+  "poster": {
+    "top": 0,
+    "bottom": 1587.4,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 1587.4
+  },
+  "hero": {
+    "top": 0,
+    "bottom": 640,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 640
+  },
+  "heroArt": {
+    "top": 0,
+    "bottom": 640,
+    "left": 0,
+    "right": 1123,
+    "width": 1123,
+    "height": 640
+  },
+  "topline": {
+    "top": 23,
+    "bottom": 44,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 21
+  },
+  "titleWrap": {
+    "top": 45,
+    "bottom": 213.7,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 168.7
+  },
+  "h1": {
+    "top": 45,
+    "bottom": 186.7,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 141.7
+  },
+  "subtitle": {
+    "top": 189.7,
+    "bottom": 213.7,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 24
+  },
+  "globe": {
+    "top": 208,
+    "bottom": 617,
+    "left": 357,
+    "right": 766,
+    "width": 409,
+    "height": 409
+  },
+  "ribbon": {
+    "top": 548,
+    "bottom": 626,
+    "left": 281.3,
+    "right": 841.3,
+    "width": 560,
+    "height": 78
+  },
+  "info": {
+    "top": 625,
+    "bottom": 1471.5,
+    "left": 47.8,
+    "right": 1074.8,
+    "width": 1027,
+    "height": 846.5
+  },
+  "cards": [
+    {
+      "cls": "card card-latar",
+      "top": 625,
+      "bottom": 829.2,
+      "height": 204.2
+    },
+    {
+      "cls": "card card-tujuan",
+      "top": 625,
+      "bottom": 829.2,
+      "height": 204.2
+    },
+    {
+      "cls": "card card-metode",
+      "top": 841.2,
+      "bottom": 1012.9,
+      "height": 171.7
+    },
+    {
+      "cls": "card card-komponen",
+      "top": 1024.9,
+      "bottom": 1380.2,
+      "height": 355.3
+    },
+    {
+      "cls": "card card-hasil",
+      "top": 1024.9,
+      "bottom": 1380.2,
+      "height": 355.3
+    },
+    {
+      "cls": "card card-kesimpulan",
+      "top": 1392.2,
+      "bottom": 1471.5,
+      "height": 79.3
+    }
+  ],
+  "result": {
+    "top": 1072.9,
+    "bottom": 1367.2,
+    "left": 587.3,
+    "right": 1055.8,
+    "width": 468.5,
+    "height": 294.3
+  },
+  "desktopImg": {
+    "top": 1072.9,
+    "bottom": 1367.2,
+    "left": 587.3,
+    "right": 1055.8,
+    "width": 468.5,
+    "height": 294.3
+  },
+  "phoneImg": {
+    "top": 1131.2,
+    "bottom": 1357.2,
+    "left": 937.8,
+    "right": 1044.8,
+    "width": 107,
+    "height": 226
+  },
+  "arch": {
+    "top": 1307.6,
+    "bottom": 1354.6,
+    "left": 66.8,
+    "right": 535.3,
+    "width": 468.5,
+    "height": 47
+  },
+  "siteFooter": {
+    "top": 1483.7,
+    "bottom": 1587.4,
+    "left": 0,
+    "right": 1122.5,
+    "width": 1122.5,
+    "height": 103.7
+  },
+  "footerMain": {
+    "top": 1494.7,
+    "bottom": 1554,
+    "left": 48,
+    "right": 1074.5,
+    "width": 1026.5,
+    "height": 59.3
+  },
+  "ugmEmblem": {
+    "top": 1496.4,
+    "bottom": 1552.4,
+    "left": 48,
+    "right": 102,
+    "width": 54,
+    "height": 56
+  },
+  "ugmName": {
+    "top": 1494.7,
+    "bottom": 1527.7,
+    "left": 114,
+    "right": 549.3,
+    "width": 435.3,
+    "height": 33
+  },
+  "ugmProgram": {
+    "top": 1529.7,
+    "bottom": 1554,
+    "left": 114,
+    "right": 549.3,
+    "width": 435.3,
+    "height": 24.4
+  },
+  "toolsRow": {
+    "top": 1512.7,
+    "bottom": 1552.7,
+    "left": 573.3,
+    "right": 1101.6,
+    "width": 528.3,
+    "height": 40
+  },
+  "credit": {
+    "top": 1560,
+    "bottom": 1579.4,
+    "left": 48,
+    "right": 1074.5,
+    "width": 1026.5,
+    "height": 19.4
+  },
+  "overflow": [],
+  "fonts": [
+    "Plus Jakarta Sans 400",
+    "Plus Jakarta Sans 500",
+    "Plus Jakarta Sans 700",
+    "Plus Jakarta Sans 800",
+    "Archivo Black 400",
+    "Gama Serif 400"
+  ]
+}

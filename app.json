@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "Spatiora",
+    "slug": "petakerja",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "scheme": "petakerja",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F2EFE6",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "id.petakerja.app"
+    },
+    "android": {
+      "package": "id.petakerja.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0D3B2F",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "Spatiora Ruang Kerja Pemetaan",
+      "shortName": "Spatiora",
+      "lang": "id",
+      "description": "Ruang kerja pemetaan mobile-first untuk menandai titik, menggambar garis, dan membatasi area.",
+      "themeColor": "#19654F",
+      "backgroundColor": "#F2EFE6",
+      "display": "standalone",
+      "orientation": "any",
+      "startUrl": "/",
+      "scope": "/",
+      "splash": {
+        "image": "./assets/splash-icon.png",
+        "backgroundColor": "#F2EFE6",
+        "resizeMode": "contain"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F2EFE6",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 260,
+          "resizeMode": "contain"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Izinkan Spatiora mengakses lokasi Anda untuk menandai posisi di peta."
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}
