@@ -37,7 +37,7 @@ type WebWorkspaceProps = {
 };
 
 /**
- * The complete PetaKerja workspace. The same component tree is rendered by
+ * The complete Spatiora workspace. The same component tree is rendered by
  * `App.tsx` on the web and, on Android/iOS (Expo Go), inside an Expo DOM
  * component WebView via `App.native.tsx`.
  */

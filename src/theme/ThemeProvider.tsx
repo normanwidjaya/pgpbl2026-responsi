@@ -13,7 +13,7 @@ export type ThemeMode = 'light' | 'dark';
 export type ThemePreference = ThemeMode | 'system';
 
 /** localStorage key shared with the pre-paint boot script in public/index.html. */
-export const THEME_STORAGE_KEY = 'petakerja:theme:v1';
+export const THEME_STORAGE_KEY = 'spatiora:theme:v1';
 
 export const THEME_COLORS = {
   light: { background: '#F2EFE6' },

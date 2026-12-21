@@ -3,7 +3,7 @@
  *
  * `:root` is the warm "field notebook" light palette. The dark palette is a
  * deep forest-ink surface set; both expose the exact same custom properties,
- * so every component style (`tokens.ts` → `var(--pk-*)`) follows the
+ * so every component style (`tokens.ts` → `var(--sp-*)`) follows the
  * `data-theme` attribute on <html>. The inline boot script in
  * `public/index.html` sets that attribute before the first paint.
  * -------------------------------------------------------------------------- */
@@ -12,218 +12,218 @@
   color-scheme: light;
 
   /* Text & ink */
-  --pk-ink: #14261f;
-  --pk-ink-soft: #40554c;
-  --pk-muted: #72817a;
-  --pk-faint: #9aa69f;
+  --sp-ink: #14261f;
+  --sp-ink-soft: #40554c;
+  --sp-muted: #72817a;
+  --sp-faint: #9aa69f;
 
   /* Surfaces */
-  --pk-canvas: #f2efe6;
-  --pk-surface: #fffefa;
-  --pk-surface-muted: #f8f6ef;
-  --pk-surface-strong: #ede9de;
-  --pk-paper: #fbf8ef;
-  --pk-border: #e8e3d7;
-  --pk-border-strong: #d8d2c3;
+  --sp-canvas: #f2efe6;
+  --sp-surface: #fffefa;
+  --sp-surface-muted: #f8f6ef;
+  --sp-surface-strong: #ede9de;
+  --sp-paper: #fbf8ef;
+  --sp-border: #e8e3d7;
+  --sp-border-strong: #d8d2c3;
 
   /* Brand */
-  --pk-forest: #19654f;
-  --pk-forest-bright: #2a876c;
-  --pk-forest-soft: #e6f1ec;
-  --pk-primary: #19654f;
-  --pk-primary-hover: #0d3b2f;
+  --sp-forest: #19654f;
+  --sp-forest-bright: #2a876c;
+  --sp-forest-soft: #e6f1ec;
+  --sp-primary: #19654f;
+  --sp-primary-hover: #0d3b2f;
 
   /* Semantic */
-  --pk-danger: #be4839;
-  --pk-danger-soft: #fcebe7;
-  --pk-danger-soft-hover: #f8dbd5;
-  --pk-danger-border: #f2cec6;
-  --pk-danger-solid: #be4839;
-  --pk-danger-solid-hover: #a33b2e;
-  --pk-lime-hover: #e4f1b6;
-  --pk-success: #1c7a5c;
-  --pk-success-soft: #e4f2ec;
-  --pk-warning: #9c6d1b;
-  --pk-warning-soft: #faf1df;
-  --pk-info: #27769e;
-  --pk-info-soft: #e6f1f7;
+  --sp-danger: #be4839;
+  --sp-danger-soft: #fcebe7;
+  --sp-danger-soft-hover: #f8dbd5;
+  --sp-danger-border: #f2cec6;
+  --sp-danger-solid: #be4839;
+  --sp-danger-solid-hover: #a33b2e;
+  --sp-lime-hover: #e4f1b6;
+  --sp-success: #1c7a5c;
+  --sp-success-soft: #e4f2ec;
+  --sp-warning: #9c6d1b;
+  --sp-warning-soft: #faf1df;
+  --sp-info: #27769e;
+  --sp-info-soft: #e6f1f7;
 
   /* Component tints */
-  --pk-toast-bg: #14261f;
-  --pk-toast-text: #faf5e7;
-  --pk-toast-error-bg: #6f2c22;
-  --pk-toast-error-text: #ffd3ca;
-  --pk-toast-border: rgba(255, 255, 255, 0.12);
-  --pk-tab-hover: rgba(255, 254, 250, 0.55);
-  --pk-count-bg: rgba(20, 38, 31, 0.07);
-  --pk-glass-surface: rgba(255, 254, 250, 0.72);
-  --pk-error-tint: rgba(190, 72, 57, 0.1);
-  --pk-error-text-strong: #7e382d;
-  --pk-icon-soft-hover: #d7e9e0;
-  --pk-icon-dark-hover: #174c3c;
-  --pk-scrim: rgba(18, 26, 23, 0.44);
+  --sp-toast-bg: #14261f;
+  --sp-toast-text: #faf5e7;
+  --sp-toast-error-bg: #6f2c22;
+  --sp-toast-error-text: #ffd3ca;
+  --sp-toast-border: rgba(255, 255, 255, 0.12);
+  --sp-tab-hover: rgba(255, 254, 250, 0.55);
+  --sp-count-bg: rgba(20, 38, 31, 0.07);
+  --sp-glass-surface: rgba(255, 254, 250, 0.72);
+  --sp-error-tint: rgba(190, 72, 57, 0.1);
+  --sp-error-text-strong: #7e382d;
+  --sp-icon-soft-hover: #d7e9e0;
+  --sp-icon-dark-hover: #174c3c;
+  --sp-scrim: rgba(18, 26, 23, 0.44);
 
   /* Elevation */
-  --pk-shadow-floating: 0 6px 20px rgba(15, 35, 28, 0.14),
+  --sp-shadow-floating: 0 6px 20px rgba(15, 35, 28, 0.14),
     0 1px 3px rgba(15, 35, 28, 0.06);
-  --pk-shadow-sheet: 0 -4px 16px rgba(15, 35, 28, 0.08);
-  --pk-shadow-card: 0 1px 2px rgba(15, 35, 28, 0.04);
-  --pk-shadow-button: 0 2px 6px rgba(15, 35, 28, 0.1);
-  --pk-shadow-subtle: 0 1px 2px rgba(15, 35, 28, 0.05);
+  --sp-shadow-sheet: 0 -4px 16px rgba(15, 35, 28, 0.08);
+  --sp-shadow-card: 0 1px 2px rgba(15, 35, 28, 0.04);
+  --sp-shadow-button: 0 2px 6px rgba(15, 35, 28, 0.1);
+  --sp-shadow-subtle: 0 1px 2px rgba(15, 35, 28, 0.05);
 
   /* Browser chrome */
-  --pk-selection-bg: #d9ea9b;
-  --pk-selection-text: #14261f;
-  --pk-scrollbar-thumb: #d8d2c3;
-  --pk-scrollbar-thumb-hover: #c1baa8;
+  --sp-selection-bg: #d9ea9b;
+  --sp-selection-text: #14261f;
+  --sp-scrollbar-thumb: #d8d2c3;
+  --sp-scrollbar-thumb-hover: #c1baa8;
 
   /* Map surface */
-  --pk-map-bg: #ece8de;
-  --pk-tile-bg-streets: #e9e5db;
-  --pk-tile-filter-streets: saturate(0.72) sepia(0.045) brightness(1.03)
+  --sp-map-bg: #ece8de;
+  --sp-tile-bg-streets: #e9e5db;
+  --sp-tile-filter-streets: saturate(0.72) sepia(0.045) brightness(1.03)
     contrast(0.955);
-  --pk-tile-bg-satellite: #dfe3da;
-  --pk-tile-filter-satellite: saturate(0.95) contrast(1.02);
-  --pk-attribution-bg: rgba(255, 253, 248, 0.9);
-  --pk-link-hover: #0d3b2f;
-  --pk-focus-halo: #0d3b2f;
+  --sp-tile-bg-satellite: #dfe3da;
+  --sp-tile-filter-satellite: saturate(0.95) contrast(1.02);
+  --sp-attribution-bg: rgba(255, 253, 248, 0.9);
+  --sp-link-hover: #0d3b2f;
+  --sp-focus-halo: #0d3b2f;
 
   /* Feature palette (pins, strokes, icon tiles) */
-  --pk-feature-forest: #1e7a5e;
-  --pk-feature-forest-soft: #e4f2eb;
-  --pk-feature-ocean: #2377a4;
-  --pk-feature-ocean-soft: #e5f1f8;
-  --pk-feature-clay: #db6546;
-  --pk-feature-clay-soft: #fbeae4;
-  --pk-feature-amber: #c68a22;
-  --pk-feature-amber-soft: #faf0dc;
-  --pk-feature-plum: #8558a6;
-  --pk-feature-plum-soft: #f1e9f7;
-  --pk-feature-slate: #4f6170;
-  --pk-feature-slate-soft: #e9eef2;
+  --sp-feature-forest: #1e7a5e;
+  --sp-feature-forest-soft: #e4f2eb;
+  --sp-feature-ocean: #2377a4;
+  --sp-feature-ocean-soft: #e5f1f8;
+  --sp-feature-clay: #db6546;
+  --sp-feature-clay-soft: #fbeae4;
+  --sp-feature-amber: #c68a22;
+  --sp-feature-amber-soft: #faf0dc;
+  --sp-feature-plum: #8558a6;
+  --sp-feature-plum-soft: #f1e9f7;
+  --sp-feature-slate: #4f6170;
+  --sp-feature-slate-soft: #e9eef2;
 
   /* Empty-state mini-map illustration */
-  --pk-illus-paper: #eef3ea;
-  --pk-illus-border: #e1e9dc;
-  --pk-illus-contour: #d4e3d6;
-  --pk-illus-contour-soft: #dce8db;
-  --pk-illus-dot: #c9d8cc;
-  --pk-illus-area-fill: #dceef7;
-  --pk-illus-area-stroke: #2377a4;
-  --pk-illus-node: #fffefa;
-  --pk-illus-route: #1e7a5e;
-  --pk-illus-pin: #db6546;
-  --pk-illus-compass-border: #d8e2d8;
-  --pk-illus-compass: #19654f;
+  --sp-illus-paper: #eef3ea;
+  --sp-illus-border: #e1e9dc;
+  --sp-illus-contour: #d4e3d6;
+  --sp-illus-contour-soft: #dce8db;
+  --sp-illus-dot: #c9d8cc;
+  --sp-illus-area-fill: #dceef7;
+  --sp-illus-area-stroke: #2377a4;
+  --sp-illus-node: #fffefa;
+  --sp-illus-route: #1e7a5e;
+  --sp-illus-pin: #db6546;
+  --sp-illus-compass-border: #d8e2d8;
+  --sp-illus-compass: #19654f;
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
 
   /* Text & ink */
-  --pk-ink: #e8efea;
-  --pk-ink-soft: #b6c5be;
-  --pk-muted: #90a39a;
-  --pk-faint: #6e8178;
+  --sp-ink: #e8efea;
+  --sp-ink-soft: #b6c5be;
+  --sp-muted: #90a39a;
+  --sp-faint: #6e8178;
 
   /* Surfaces */
-  --pk-canvas: #0b1210;
-  --pk-surface: #151e1b;
-  --pk-surface-muted: #1a2521;
-  --pk-surface-strong: #22302b;
-  --pk-paper: #101815;
-  --pk-border: #27362f;
-  --pk-border-strong: #3a4d44;
+  --sp-canvas: #0b1210;
+  --sp-surface: #151e1b;
+  --sp-surface-muted: #1a2521;
+  --sp-surface-strong: #22302b;
+  --sp-paper: #101815;
+  --sp-border: #27362f;
+  --sp-border-strong: #3a4d44;
 
   /* Brand */
-  --pk-forest: #6bc9a4;
-  --pk-forest-bright: #8adfbf;
-  --pk-forest-soft: #1a3129;
-  --pk-primary: #1d6b55;
-  --pk-primary-hover: #247a62;
+  --sp-forest: #6bc9a4;
+  --sp-forest-bright: #8adfbf;
+  --sp-forest-soft: #1a3129;
+  --sp-primary: #1d6b55;
+  --sp-primary-hover: #247a62;
 
   /* Semantic */
-  --pk-danger: #f19182;
-  --pk-danger-soft: #341e19;
-  --pk-danger-soft-hover: #432320;
-  --pk-danger-border: #5b2e26;
-  --pk-danger-solid: #b4463a;
-  --pk-danger-solid-hover: #c45646;
-  --pk-lime-hover: #dceca0;
-  --pk-success: #66c9a2;
-  --pk-success-soft: #153227;
-  --pk-warning: #e3b868;
-  --pk-warning-soft: #322915;
-  --pk-info: #73bbe2;
-  --pk-info-soft: #132b38;
+  --sp-danger: #f19182;
+  --sp-danger-soft: #341e19;
+  --sp-danger-soft-hover: #432320;
+  --sp-danger-border: #5b2e26;
+  --sp-danger-solid: #b4463a;
+  --sp-danger-solid-hover: #c45646;
+  --sp-lime-hover: #dceca0;
+  --sp-success: #66c9a2;
+  --sp-success-soft: #153227;
+  --sp-warning: #e3b868;
+  --sp-warning-soft: #322915;
+  --sp-info: #73bbe2;
+  --sp-info-soft: #132b38;
 
   /* Component tints */
-  --pk-toast-bg: #253630;
-  --pk-toast-text: #f4f6ee;
-  --pk-toast-error-bg: #5c2a22;
-  --pk-toast-error-text: #ffd8d0;
-  --pk-toast-border: rgba(255, 255, 255, 0.14);
-  --pk-tab-hover: rgba(255, 255, 255, 0.06);
-  --pk-count-bg: rgba(255, 255, 255, 0.08);
-  --pk-glass-surface: rgba(255, 255, 255, 0.08);
-  --pk-error-tint: rgba(241, 145, 130, 0.14);
-  --pk-error-text-strong: #f3b6ab;
-  --pk-icon-soft-hover: #214036;
-  --pk-icon-dark-hover: #2e5b4c;
-  --pk-scrim: rgba(0, 0, 0, 0.64);
+  --sp-toast-bg: #253630;
+  --sp-toast-text: #f4f6ee;
+  --sp-toast-error-bg: #5c2a22;
+  --sp-toast-error-text: #ffd8d0;
+  --sp-toast-border: rgba(255, 255, 255, 0.14);
+  --sp-tab-hover: rgba(255, 255, 255, 0.06);
+  --sp-count-bg: rgba(255, 255, 255, 0.08);
+  --sp-glass-surface: rgba(255, 255, 255, 0.08);
+  --sp-error-tint: rgba(241, 145, 130, 0.14);
+  --sp-error-text-strong: #f3b6ab;
+  --sp-icon-soft-hover: #214036;
+  --sp-icon-dark-hover: #2e5b4c;
+  --sp-scrim: rgba(0, 0, 0, 0.64);
 
   /* Elevation */
-  --pk-shadow-floating: 0 10px 28px rgba(0, 0, 0, 0.5),
+  --sp-shadow-floating: 0 10px 28px rgba(0, 0, 0, 0.5),
     0 1px 3px rgba(0, 0, 0, 0.4);
-  --pk-shadow-sheet: 0 -4px 18px rgba(0, 0, 0, 0.4);
-  --pk-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --pk-shadow-button: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --pk-shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --sp-shadow-sheet: 0 -4px 18px rgba(0, 0, 0, 0.4);
+  --sp-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --sp-shadow-button: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --sp-shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.32);
 
   /* Browser chrome */
-  --pk-selection-bg: #2e5a48;
-  --pk-selection-text: #f1f6f2;
-  --pk-scrollbar-thumb: #31433b;
-  --pk-scrollbar-thumb-hover: #42584e;
+  --sp-selection-bg: #2e5a48;
+  --sp-selection-text: #f1f6f2;
+  --sp-scrollbar-thumb: #31433b;
+  --sp-scrollbar-thumb-hover: #42584e;
 
   /* Map surface */
-  --pk-map-bg: #0d1513;
-  --pk-tile-bg-streets: #121a17;
-  --pk-tile-filter-streets: invert(0.92) hue-rotate(180deg) brightness(0.95)
+  --sp-map-bg: #0d1513;
+  --sp-tile-bg-streets: #121a17;
+  --sp-tile-filter-streets: invert(0.92) hue-rotate(180deg) brightness(0.95)
     contrast(0.92) saturate(0.62) sepia(0.06);
-  --pk-tile-bg-satellite: #0b1210;
-  --pk-tile-filter-satellite: brightness(0.8) saturate(0.9) contrast(1.02);
-  --pk-attribution-bg: rgba(17, 27, 23, 0.88);
-  --pk-link-hover: #a6e4cc;
-  --pk-focus-halo: #d9ea9b;
+  --sp-tile-bg-satellite: #0b1210;
+  --sp-tile-filter-satellite: brightness(0.8) saturate(0.9) contrast(1.02);
+  --sp-attribution-bg: rgba(17, 27, 23, 0.88);
+  --sp-link-hover: #a6e4cc;
+  --sp-focus-halo: #d9ea9b;
 
   /* Feature palette — brighter accents on dark surfaces */
-  --pk-feature-forest: #45b58c;
-  --pk-feature-forest-soft: #19332a;
-  --pk-feature-ocean: #59a9db;
-  --pk-feature-ocean-soft: #172f3d;
-  --pk-feature-clay: #f08a6b;
-  --pk-feature-clay-soft: #3a241d;
-  --pk-feature-amber: #e2b35a;
-  --pk-feature-amber-soft: #352b16;
-  --pk-feature-plum: #b58ad9;
-  --pk-feature-plum-soft: #2c2239;
-  --pk-feature-slate: #91a6b7;
-  --pk-feature-slate-soft: #212c34;
+  --sp-feature-forest: #45b58c;
+  --sp-feature-forest-soft: #19332a;
+  --sp-feature-ocean: #59a9db;
+  --sp-feature-ocean-soft: #172f3d;
+  --sp-feature-clay: #f08a6b;
+  --sp-feature-clay-soft: #3a241d;
+  --sp-feature-amber: #e2b35a;
+  --sp-feature-amber-soft: #352b16;
+  --sp-feature-plum: #b58ad9;
+  --sp-feature-plum-soft: #2c2239;
+  --sp-feature-slate: #91a6b7;
+  --sp-feature-slate-soft: #212c34;
 
   /* Empty-state mini-map illustration */
-  --pk-illus-paper: #18241f;
-  --pk-illus-border: #2e4038;
-  --pk-illus-contour: #2c463c;
-  --pk-illus-contour-soft: #243b33;
-  --pk-illus-dot: #3a5248;
-  --pk-illus-area-fill: #1b3341;
-  --pk-illus-area-stroke: #6fb6dd;
-  --pk-illus-node: #172420;
-  --pk-illus-route: #63c6a1;
-  --pk-illus-pin: #e98366;
-  --pk-illus-compass-border: #3b5148;
-  --pk-illus-compass: #78d0ae;
+  --sp-illus-paper: #18241f;
+  --sp-illus-border: #2e4038;
+  --sp-illus-contour: #2c463c;
+  --sp-illus-contour-soft: #243b33;
+  --sp-illus-dot: #3a5248;
+  --sp-illus-area-fill: #1b3341;
+  --sp-illus-area-stroke: #6fb6dd;
+  --sp-illus-node: #172420;
+  --sp-illus-route: #63c6a1;
+  --sp-illus-pin: #e98366;
+  --sp-illus-compass-border: #3b5148;
+  --sp-illus-compass: #78d0ae;
 }
 
 html,
@@ -233,13 +233,13 @@ body,
 }
 
 html {
-  background-color: var(--pk-canvas);
+  background-color: var(--sp-canvas);
 }
 
 body {
   margin: 0;
-  background-color: var(--pk-canvas);
-  color: var(--pk-ink);
+  background-color: var(--sp-canvas);
+  color: var(--sp-ink);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
@@ -262,8 +262,8 @@ body {
 }
 
 ::selection {
-  background: var(--pk-selection-bg);
-  color: var(--pk-selection-text);
+  background: var(--sp-selection-bg);
+  color: var(--sp-selection-text);
 }
 
 ::-webkit-scrollbar {
@@ -276,12 +276,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--pk-scrollbar-thumb);
+  background: var(--sp-scrollbar-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pk-scrollbar-thumb-hover);
+  background: var(--sp-scrollbar-thumb-hover);
 }
 
 button,

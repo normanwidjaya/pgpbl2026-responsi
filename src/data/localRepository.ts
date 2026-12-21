@@ -1,7 +1,7 @@
 /**
  * Local-draft repository: persists features on the device while Firebase is
  * not configured. On web, AsyncStorage is backed by `localStorage` under the
- * key `petakerja:features:v1` (see STORAGE_KEYS).
+ * key `spatiora:features:v1` (see STORAGE_KEYS).
  *
  * Guarantees:
  *  - Every snapshot has `connected: false` (there is no remote connection).

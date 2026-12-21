@@ -9,7 +9,7 @@ import {
 
 const REST_URL =
   process.env.FIREBASE_EMULATOR_REST_URL ?? 'http://127.0.0.1:9000';
-const NAMESPACE = 'demo-petakerja';
+const NAMESPACE = 'demo-spatiora';
 const REST_FEATURES_URL = `${REST_URL}/features.json?ns=${NAMESPACE}`;
 
 interface RestFeature {
@@ -137,7 +137,7 @@ test('Firebase RTDB: write, realtime rename/recolor, cross-client delete', async
       { timeout: 15_000 },
     )
     .toBe('plum');
-  await expect(page.locator('.pk-pin__outline')).toHaveAttribute(
+  await expect(page.locator('.sp-pin__outline')).toHaveAttribute(
     'fill',
     '#8558A6',
     { timeout: 15_000 },

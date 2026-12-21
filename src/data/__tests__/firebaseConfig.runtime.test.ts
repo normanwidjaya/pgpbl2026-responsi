@@ -63,7 +63,7 @@ import {
 } from '../firebaseConfig';
 
 const DATABASE_URL =
-  'https://demo-petakerja-default-rtdb.asia-southeast1.firebasedatabase.app';
+  'https://demo-spatiora-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 const FIREBASE_ENV_NAMES = [
   'EXPO_PUBLIC_FIREBASE_API_KEY',
@@ -95,13 +95,13 @@ describe('getFirebaseApp', () => {
   it('initializes once with the configured options and reuses the app', () => {
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_DATABASE_URL', DATABASE_URL);
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_API_KEY', 'key-123');
-    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-petakerja');
+    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-spatiora');
 
     const app = getFirebaseApp();
 
     expect(sdk.initializeApp).toHaveBeenCalledTimes(1);
     expect(sdk.initializeApp).toHaveBeenCalledWith(
-      { databaseURL: DATABASE_URL, apiKey: 'key-123', projectId: 'demo-petakerja' },
+      { databaseURL: DATABASE_URL, apiKey: 'key-123', projectId: 'demo-spatiora' },
       FIREBASE_APP_NAME,
     );
     expect(getFirebaseApp()).toBe(app);
@@ -153,7 +153,7 @@ describe('getFirebaseDatabase', () => {
   });
 
   it('honours an explicit database URL and custom emulator host/port', () => {
-    const explicit = 'http://127.0.0.1:9000?ns=demo-petakerja-default-rtdb';
+    const explicit = 'http://127.0.0.1:9000?ns=demo-spatiora-default-rtdb';
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_DATABASE_URL', explicit);
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST', 'http://localhost:9005/');
 

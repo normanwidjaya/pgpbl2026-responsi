@@ -1,19 +1,19 @@
 {
   "expo": {
     "name": "Spatiora",
-    "slug": "petakerja",
+    "slug": "spatiora",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "scheme": "petakerja",
+    "scheme": "spatiora",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F2EFE6",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "id.petakerja.app"
+      "bundleIdentifier": "id.spatiora.app"
     },
     "android": {
-      "package": "id.petakerja.app",
+      "package": "id.spatiora.app",
       "adaptiveIcon": {
         "backgroundColor": "#0D3B2F",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -29,7 +29,7 @@
       "name": "Spatiora Ruang Kerja Pemetaan",
       "shortName": "Spatiora",
       "lang": "id",
-      "description": "Ruang kerja pemetaan mobile-first untuk menandai titik, menggambar garis, dan membatasi area.",
+      "description": "Ruang kerja pemetaan untuk ponsel, tablet, dan laptop: tandai titik, gambar garis, dan batasi area.",
       "themeColor": "#19654F",
       "backgroundColor": "#F2EFE6",
       "display": "standalone",

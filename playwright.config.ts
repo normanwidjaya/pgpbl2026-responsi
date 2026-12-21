@@ -7,7 +7,7 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`;
 const touchUserAgent = devices['Pixel 7'].userAgent;
 
 /**
- * Browser tests for the web-first PetaKerja workspace.
+ * Browser tests for the web-first Spatiora workspace.
  *
  * Projects mirror the three target device classes:
  *  - mobile  : touch-first phone layout (bottom sheet)

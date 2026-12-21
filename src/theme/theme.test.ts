@@ -18,7 +18,7 @@ function declaredVariables(selector: string): Set<string> {
   const end = css.indexOf('\n}', start);
   const block = css.slice(start, end);
   return new Set(
-    [...block.matchAll(/(--pk-[a-z0-9-]+)\s*:/g)].map((match) => match[1]),
+    [...block.matchAll(/(--sp-[a-z0-9-]+)\s*:/g)].map((match) => match[1]),
   );
 }
 
@@ -55,7 +55,7 @@ describe('theme mode resolution', () => {
 
   it('exposes the storage key used by the pre-paint boot script', () => {
     const html = readFileSync(join(projectRoot, 'public/index.html'), 'utf8');
-    expect(THEME_STORAGE_KEY).toBe('petakerja:theme:v1');
+    expect(THEME_STORAGE_KEY).toBe('spatiora:theme:v1');
     expect(html).toContain(THEME_STORAGE_KEY);
     expect(html).toContain('data-theme');
   });
@@ -76,8 +76,8 @@ describe('theme tokens', () => {
         expect(value).not.toMatch(/^var\(/);
         continue;
       }
-      expect(value, `${name} should reference a --pk-* token`).toMatch(
-        /^var\(--pk-[a-z0-9-]+\)$/,
+      expect(value, `${name} should reference a --sp-* token`).toMatch(
+        /^var\(--sp-[a-z0-9-]+\)$/,
       );
     }
   });
@@ -87,7 +87,7 @@ describe('theme tokens', () => {
       ...Object.values(colors),
       ...Object.values(shadows).map((entry) => entry.boxShadow),
     ]
-      .flatMap((value) => [...value.matchAll(/var\((--pk-[a-z0-9-]+)\)/g)])
+      .flatMap((value) => [...value.matchAll(/var\((--sp-[a-z0-9-]+)\)/g)])
       .map((match) => match[1]);
 
     expect(referenced.length).toBeGreaterThan(0);
@@ -97,18 +97,18 @@ describe('theme tokens', () => {
     }
   });
 
-  it('defines both palettes for every --pk-* variable used in the source', () => {
-    // `--pk-color` is not a palette token: it is set inline on each map pin /
+  it('defines both palettes for every --sp-* variable used in the source', () => {
+    // `--sp-color` is not a palette token: it is set inline on each map pin /
     // draft handle (always with a fallback in CSS), so skip it here.
-    const localVariables = new Set(['--pk-color']);
+    const localVariables = new Set(['--sp-color']);
     const used = new Set<string>();
     for (const file of walkSourceFiles(join(projectRoot, 'src'))) {
       const text = readFileSync(file, 'utf8');
-      for (const match of text.matchAll(/var\((--pk-[a-z0-9-]+)/g)) {
+      for (const match of text.matchAll(/var\((--sp-[a-z0-9-]+)/g)) {
         used.add(match[1]);
       }
       for (const match of text.matchAll(/token\('([a-z0-9-]+)'\)/g)) {
-        used.add(`--pk-${match[1]}`);
+        used.add(`--sp-${match[1]}`);
       }
     }
 
@@ -122,12 +122,12 @@ describe('theme tokens', () => {
 
   it('uses distinct, fully defined dark values for key surfaces', () => {
     for (const name of [
-      '--pk-canvas',
-      '--pk-surface',
-      '--pk-ink',
-      '--pk-border',
-      '--pk-forest',
-      '--pk-feature-forest',
+      '--sp-canvas',
+      '--sp-surface',
+      '--sp-ink',
+      '--sp-border',
+      '--sp-forest',
+      '--sp-feature-forest',
     ]) {
       expect(lightVariables.has(name)).toBe(true);
       expect(darkVariables.has(name)).toBe(true);
@@ -147,9 +147,9 @@ describe('theme tokens', () => {
       );
       return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
     };
-    expect(luminance(getHex(':root', '--pk-canvas'))).toBeGreaterThan(0.8);
+    expect(luminance(getHex(':root', '--sp-canvas'))).toBeGreaterThan(0.8);
     expect(
-      luminance(getHex("html[data-theme='dark']", '--pk-canvas')),
+      luminance(getHex("html[data-theme='dark']", '--sp-canvas')),
     ).toBeLessThan(0.15);
   });
 });

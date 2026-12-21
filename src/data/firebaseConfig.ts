@@ -1,5 +1,5 @@
 /**
- * Firebase bootstrap for PetaKerja.
+ * Firebase bootstrap for Spatiora.
  *
  * Design rules:
  *  - Firebase is OPTIONAL. With no EXPO_PUBLIC_FIREBASE_* value the app stays
@@ -13,7 +13,7 @@
  *    web-app fields are optional and forwarded to `initializeApp` when filled.
  *  - An emulator host is optional. When present it also enables Firebase mode;
  *    if no database URL was given, the demo URL
- *    `http://127.0.0.1:9000?ns=demo-petakerja` is used (see docs/FIREBASE.md).
+ *    `http://127.0.0.1:9000?ns=demo-spatiora` is used (see docs/FIREBASE.md).
  *
  * Pure helpers (`readFirebaseEnv`, `readFirebaseConfig`,
  * `parseDatabaseEmulatorHost`, `isFirebaseConfigured`) accept an injectable env
@@ -35,11 +35,11 @@ import {
 import { describeError } from './errors';
 
 /** App name used for the shared Firebase singleton (also survives Fast Refresh). */
-export const FIREBASE_APP_NAME = 'petakerja';
+export const FIREBASE_APP_NAME = 'spatiora';
 
 /** Database URL used when only the emulator host is configured. */
 export const FIREBASE_EMULATOR_FALLBACK_DATABASE_URL =
-  'http://127.0.0.1:9000?ns=demo-petakerja';
+  'http://127.0.0.1:9000?ns=demo-spatiora';
 
 /** Default emulator port when `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST` has none. */
 export const FIREBASE_EMULATOR_DEFAULT_PORT = 9000;

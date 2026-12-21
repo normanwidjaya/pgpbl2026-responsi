@@ -1,5 +1,5 @@
 /**
- * Design tokens for PetaKerja.
+ * Design tokens for Spatiora.
  *
  * The palette is inspired by field notebooks and topographic maps:
  * warm paper surfaces, deep forest ink, and clear cartographic accent colours.
@@ -8,14 +8,14 @@
  * `src/styles/global.css`: `:root` holds the light palette and
  * `html[data-theme='dark']` overrides it. Styles therefore never need to be
  * re-created when the user switches theme, and plain SVG attributes / Leaflet
- * colours can resolve the exact same values with `var(--pk-*)`.
+ * colours can resolve the exact same values with `var(--sp-*)`.
  *
- * (PetaKerja ships as a React Native Web app; a future native target would
+ * (Spatiora ships as a React Native Web app; a future native target would
  * map these tokens onto a JS palette instead of CSS variables.)
  */
 
 /** Resolves a theme token from `src/styles/global.css`. */
-const token = (name: string): string => `var(--pk-${name})`;
+const token = (name: string): string => `var(--sp-${name})`;
 
 export const colors = {
   // Text & ink

@@ -1,4 +1,4 @@
-# PetaKerja MapCanvas
+# Spatiora MapCanvas
 
 The hero map surface: a hand-built [Leaflet 1.9.4](https://leafletjs.com/) canvas wrapped in a
 `forwardRef` React Native Web component. No `react-leaflet`, no default Leaflet marker images, no
@@ -52,7 +52,7 @@ mapRef.current?.fitAll([], caseStudyBoundsCorners); // optional extra coordinate
 ```
 
 The parent **must give the wrapper a height** (the root is `flex: 1; position: relative; min-height: 0`).
-In the PetaKerja workspace the map is a sibling of the sidebar / bottom sheet / draw dock — it is not
+In the Spatiora workspace the map is a sibling of the sidebar / bottom sheet / draw dock — it is not
 covered by them. A wrapper `View` with `flex: 1` is all that is needed.
 
 The map is created once per mount. Prop changes rebuild only Leaflet layers in dedicated panes, so
@@ -86,11 +86,11 @@ Leaflet DOM and listeners, and a stale container `_leaflet_id` is recovered defe
   It is suppressed when a saved feature was activated, via both `bubblingMouseEvents: false` and
   marking the native event `_stopped` (Leaflet's map event loop checks that flag).
 - In **browse** mode saved pins, polylines and polygons are interactive:
-  - Pin: inner real `<button type="button" class="pk-pin__button" aria-label="Pilih objek: <name>"
-    aria-pressed>` inside the `.leaflet-marker-icon.pk-pin[title][data-feature-id]` wrapper. Native
+  - Pin: inner real `<button type="button" class="sp-pin__button" aria-label="Pilih objek: <name>"
+    aria-pressed>` inside the `.leaflet-marker-icon.sp-pin[title][data-feature-id]` wrapper. Native
     button keyboard activation (Enter/Space) produces a click that bubbles to Leaflet and selects the
     feature — no keydown hack required.
-  - Polyline / polygon: a generous invisible `.pk-hit` path (30px stroke for lines, 28px stroke +
+  - Polyline / polygon: a generous invisible `.sp-hit` path (30px stroke for lines, 28px stroke +
     full interior for polygons), `role="button"`, `tabindex="0"`, `aria-label="Pilih objek: <name>"`,
     `aria-pressed`, `data-feature-id`, `data-feature-type`. Enter/Space and pointer/touch activation
     call `onFeaturePress`. Hover (desktop) slightly strengthens the visible stroke/fill; focus-visible
@@ -110,7 +110,7 @@ Leaflet DOM and listeners, and a stale container `_leaflet_id` is recovered defe
   have holes. Each polygon's `rings` array is `[outer, ...holes]` in `[lat, lng]`; `L.polygon` receives
   the nested rings and SVG `fill-rule: evenodd` punches out the holes. `visibleCaseLayerIds` filters the
   group; passing `caseStudy={null}` clears only this layer group and never touches user features.
-- Case-study polygons render in `pk-case-vectors-pane` (`zIndex 400`), below every editable feature
+- Case-study polygons render in `sp-case-vectors-pane` (`zIndex 400`), below every editable feature
   pane. The visible path is non-interactive. While `mode === 'browse'`, a map click first asks the
   screen-space picker whether any visible case polygon contains the tap (smallest containing polygon
   wins when land-use overlays overlap) or has a boundary within 18 CSS px. This avoids overlapping
@@ -170,7 +170,7 @@ Leaflet DOM and listeners, and a stale container `_leaflet_id` is recovered defe
   handlers and the Leaflet map instance are untouched. Leaflet's attribution control updates
   automatically (OSM credits ↔ Esri credits).
 - The root receives `data-basemap="streets|satellite"` (set in a layout effect before the first
-  tile paint) and tile layers get `.pk-basemap-tiles--streets|satellite` classes.
+  tile paint) and tile layers get `.sp-basemap-tiles--streets|satellite` classes.
 - Tile grading lives in `leaflet.css` and resolves theme tokens from `src/styles/global.css`:
   - light: warm, desaturated OSM; near-natural satellite imagery;
   - dark: OSM tiles are inverted to an ink map (`invert/hue-rotate/...`); satellite imagery is
@@ -186,7 +186,7 @@ Leaflet DOM and listeners, and a stale container `_leaflet_id` is recovered defe
   `orientationchange`, `visualViewport.resize` fallbacks). `pan: false` keeps map content anchored when
   the sheet swaps for the draw dock (map grows/shrinks), so features don't jump; the SVG renderers are
   resized correctly (Leaflet sizes them to viewport × 1.2 for its 10% renderer padding).
-- The root `.pk-map` has `position: relative; z-index: 0; isolation: isolate` so all Leaflet
+- The root `.sp-map` has `position: relative; z-index: 0; isolation: isolate` so all Leaflet
   z-indexes (200–1000) are contained in one stacking context and sibling overlays sit above the map.
   Empty map areas contain no transparent blocker; `.leaflet-container` receives background clicks
   reliably.
@@ -200,29 +200,29 @@ Leaflet DOM and listeners, and a stale container `_leaflet_id` is recovered defe
   lifted (`margin-bottom: 106px` at `min-width: 1024px`) to stay readable above the dock. On
   mobile/tablet the dock is a sibling below the map and no lift is needed.
 - Tiles inherit the basemap/theme grade described above so stylised overlays stay dominant; tune
-  `--pk-tile-filter-*` in `src/styles/global.css` if you swap basemaps.
+  `--sp-tile-filter-*` in `src/styles/global.css` if you swap basemaps.
 
 ## E2E / DOM hooks
 
-- Root: `data-testid="map-canvas"` (from RN `testID`), classes `pk-map`, `pk-map--browse` or
-  `pk-map--drawing`, Leaflet classes. `data-basemap` (`streets` | `satellite`), `data-mode`,
+- Root: `data-testid="map-canvas"` (from RN `testID`), classes `sp-map`, `sp-map--browse` or
+  `sp-map--drawing`, Leaflet classes. `data-basemap` (`streets` | `satellite`), `data-mode`,
   `data-zoom`, `data-feature-count`,
   `data-selected-id`, plus `data-case-layer-count`, `data-case-polygon-count`,
   `data-case-visible-layers`, and `data-case-selected` are kept in sync for assertions.
-- Pins: `.pk-pin[data-feature-id][title][data-feature-type="point"]`, selected adds
-  `pk-pin--selected` + `data-selected="true"`. Browse-mode accessible control:
-  `.pk-pin__button[aria-label="Pilih objek: <name>"][aria-pressed]`. Draw mode: `.pk-pin__button--static`.
-- Vector hit paths (browse only): `.pk-hit[data-feature-id][role="button"][aria-label][tabindex="0"]`,
-  polygons add `.pk-hit--area`, selected adds `aria-pressed="true"` + `data-selected="true"`.
-- Visible vectors: `.pk-casing`, `.pk-line`, `.pk-area` (plus `--selected`), `.pk-glow`,
-  `.pk-vertex-handle`, `.pk-pin`, `.pk-draft-shape(.pk-draft-shape--area)`, `.pk-draft-casing`,
-  `.pk-draft-handle(.pk-draft-handle--last|--ghost)`, `.pk-draft-preview-line`,
-  `.pk-draft-preview-closing`, `.pk-draft-preview-cursor`.
-- Case-study polygons (non-interactive SVG paths): `.pk-case-polygon` plus
-  `.pk-case-polygon--{genangan|pertanian|permukiman}` and `.pk-case-polygon--selected`, with
+- Pins: `.sp-pin[data-feature-id][title][data-feature-type="point"]`, selected adds
+  `sp-pin--selected` + `data-selected="true"`. Browse-mode accessible control:
+  `.sp-pin__button[aria-label="Pilih objek: <name>"][aria-pressed]`. Draw mode: `.sp-pin__button--static`.
+- Vector hit paths (browse only): `.sp-hit[data-feature-id][role="button"][aria-label][tabindex="0"]`,
+  polygons add `.sp-hit--area`, selected adds `aria-pressed="true"` + `data-selected="true"`.
+- Visible vectors: `.sp-casing`, `.sp-line`, `.sp-area` (plus `--selected`), `.sp-glow`,
+  `.sp-vertex-handle`, `.sp-pin`, `.sp-draft-shape(.sp-draft-shape--area)`, `.sp-draft-casing`,
+  `.sp-draft-handle(.sp-draft-handle--last|--ghost)`, `.sp-draft-preview-line`,
+  `.sp-draft-preview-closing`, `.sp-draft-preview-cursor`.
+- Case-study polygons (non-interactive SVG paths): `.sp-case-polygon` plus
+  `.sp-case-polygon--{genangan|pertanian|permukiman}` and `.sp-case-polygon--selected`, with
   `data-case-layer`, `data-case-polygon`, `data-case-polygon-number`. Click/tap picking is resolved
   at map level; e2e helpers click a boundary point from the path's `getPointAtLength`.
-- Clicking a `.pk-hit` with `locator.click()` uses the bounding-box centre; for L-shaped polylines
+- Clicking a `.sp-hit` with `locator.click()` uses the bounding-box centre; for L-shaped polylines
   click a known segment/vertex screen point (or a vertex) instead. Polygon hit areas cover the full
   interior, so centre clicks work for convex shapes.
 

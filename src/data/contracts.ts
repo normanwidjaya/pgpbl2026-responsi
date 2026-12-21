@@ -29,5 +29,5 @@ export interface FeatureRepository {
 }
 
 export const STORAGE_KEYS = {
-  features: 'petakerja:features:v1',
+  features: 'spatiora:features:v1',
 } as const;

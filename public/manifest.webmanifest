@@ -1,7 +1,7 @@
 {
   "name": "Spatiora Ruang Kerja Pemetaan",
   "short_name": "Spatiora",
-  "description": "Ruang kerja pemetaan lapangan: catat titik, susun rute, dan bagikan peta yang bekerja.",
+  "description": "Ruang kerja pemetaan lapangan untuk mencatat titik, menggambar garis, dan menandai area.",
   "lang": "id",
   "start_url": "/",
   "scope": "/",

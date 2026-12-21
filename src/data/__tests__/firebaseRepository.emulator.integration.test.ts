@@ -5,15 +5,15 @@
  * src/data` stays fast and offline by default.
  *
  * Quick start (see docs/FIREBASE.md for details):
- *   1. Terminal A:  npx --yes firebase-tools emulators:start --only database --project demo-petakerja
+ *   1. Terminal A:  npx --yes firebase-tools emulators:start --only database --project demo-spatiora
  *   2. Terminal B (PowerShell):
  *        $env:FIREBASE_EMULATOR_INTEGRATION = '1'
  *        npx vitest run src/data/__tests__/firebaseRepository.emulator.integration.test.ts
  *
  * Optional env:
  *   FIREBASE_DATABASE_EMULATOR_HOST   host[:port] of the RTDB emulator (default 127.0.0.1:9000)
- *   FIREBASE_EMULATOR_DATABASE_URL    e.g. http://127.0.0.1:9000?ns=demo-petakerja-default-rtdb
- *                                     (default: the repository fallback ?ns=demo-petakerja)
+ *   FIREBASE_EMULATOR_DATABASE_URL    e.g. http://127.0.0.1:9000?ns=demo-spatiora-default-rtdb
+ *                                     (default: the repository fallback ?ns=demo-spatiora)
  *
  * The spec only touches `features/it_*` records that it creates itself and
  * removes them again afterwards.

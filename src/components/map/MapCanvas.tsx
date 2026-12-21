@@ -10,7 +10,7 @@ import React, {
 import { StyleSheet, View } from 'react-native';
 import L from 'leaflet';
 
-// Leaflet's structural CSS first, then PetaKerja's scoped overrides.
+// Leaflet's structural CSS first, then Spatiora's scoped overrides.
 import 'leaflet/dist/leaflet.css';
 import './leaflet.css';
 
@@ -77,14 +77,14 @@ const CAMERA = {
  * top; pins use zIndexOffset inside the marker pane.
  */
 const PANES = {
-  caseVectors: { name: 'pk-case-vectors-pane', zIndex: 400 },
-  casing: { name: 'pk-casing-pane', zIndex: 405 },
-  vector: { name: 'pk-vector-pane', zIndex: 410 },
-  hit: { name: 'pk-hit-pane', zIndex: 415 },
-  handle: { name: 'pk-handle-pane', zIndex: 420 },
-  draft: { name: 'pk-draft-pane', zIndex: 425 },
-  preview: { name: 'pk-draft-preview-pane', zIndex: 430 },
-  previewCursor: { name: 'pk-draft-cursor-pane', zIndex: 435 },
+  caseVectors: { name: 'sp-case-vectors-pane', zIndex: 400 },
+  casing: { name: 'sp-casing-pane', zIndex: 405 },
+  vector: { name: 'sp-vector-pane', zIndex: 410 },
+  hit: { name: 'sp-hit-pane', zIndex: 415 },
+  handle: { name: 'sp-handle-pane', zIndex: 420 },
+  draft: { name: 'sp-draft-pane', zIndex: 425 },
+  preview: { name: 'sp-draft-preview-pane', zIndex: 430 },
+  previewCursor: { name: 'sp-draft-cursor-pane', zIndex: 435 },
 } as const;
 
 type PaneKey = keyof typeof PANES;
@@ -402,7 +402,7 @@ function pickCaseStudyPolygonAtPoint(
 // ---------------------------------------------------------------------------
 
 /**
- * PetaKerja's Leaflet map surface (web).
+ * Spatiora's Leaflet map surface (web).
  *
  * The map is created exactly once per mount. All prop-driven content lives in
  * layers that are rebuilt in dedicated panes, so overlays can change without
@@ -487,9 +487,9 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
     useLayoutEffect(() => {
       const container = getContainer();
       if (!container) return;
-      container.classList.add('pk-map');
-      container.classList.toggle('pk-map--browse', mode === 'browse');
-      container.classList.toggle('pk-map--drawing', mode !== 'browse');
+      container.classList.add('sp-map');
+      container.classList.toggle('sp-map--browse', mode === 'browse');
+      container.classList.toggle('sp-map--drawing', mode !== 'browse');
       container.setAttribute('data-mode', mode);
       // Set here (before the tile layer exists) so the theme's basemap filter
       // is already in place for the very first tile paint.
@@ -582,7 +582,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         const pane = PANES[key];
         const element = map.createPane(pane.name);
         element.style.zIndex = String(pane.zIndex);
-        element.classList.add('pk-pane', `pk-pane--${key}`);
+        element.classList.add('sp-pane', `sp-pane--${key}`);
       }
 
       L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
@@ -770,7 +770,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         minZoom: mapConfig.minZoom,
         maxZoom: mapConfig.maxZoom,
         detectRetina: definition.detectRetina,
-        className: `pk-basemap-tiles pk-basemap-tiles--${definition.id}`,
+        className: `sp-basemap-tiles sp-basemap-tiles--${definition.id}`,
       });
       layer.addTo(map);
       return () => {
@@ -844,7 +844,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             if (selected) iconElement.setAttribute('data-selected', 'true');
 
             if (browse) {
-              const button = iconElement.querySelector<HTMLElement>('.pk-pin__button');
+              const button = iconElement.querySelector<HTMLElement>('.sp-pin__button');
               if (button) {
                 button.tabIndex = 0;
                 button.setAttribute('aria-label', getSelectLabel(feature.name));
@@ -885,7 +885,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-glow',
+              className: 'sp-glow',
             }).addTo(group);
           } else {
             L.polyline(latlngs, {
@@ -897,7 +897,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-glow',
+              className: 'sp-glow',
             }).addTo(group);
           }
         }
@@ -913,7 +913,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-casing',
+              className: 'sp-casing',
             })
           : L.polyline(latlngs, {
               pane: PANES.casing.name,
@@ -924,7 +924,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-casing',
+              className: 'sp-casing',
             });
         casing.addTo(group);
 
@@ -940,7 +940,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: selected ? 'pk-area pk-area--selected' : 'pk-area',
+              className: selected ? 'sp-area sp-area--selected' : 'sp-area',
             })
           : L.polyline(latlngs, {
               pane: PANES.vector.name,
@@ -951,7 +951,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: selected ? 'pk-line pk-line--selected' : 'pk-line',
+              className: selected ? 'sp-line sp-line--selected' : 'sp-line',
             });
         main.addTo(group);
 
@@ -989,7 +989,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             lineJoin: 'round',
             interactive: true,
             bubblingMouseEvents: false,
-            className: isPolygon ? 'pk-hit pk-hit--area' : 'pk-hit',
+            className: isPolygon ? 'sp-hit sp-hit--area' : 'sp-hit',
           };
           const hit: L.Path = isPolygon
             ? L.polygon(latlngs, hitOptions)
@@ -1048,7 +1048,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               fillOpacity: 1,
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-vertex-handle',
+              className: 'sp-vertex-handle',
             }).addTo(group);
           }
         }
@@ -1145,7 +1145,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineJoin: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-case-polygon-glow',
+              className: 'sp-case-polygon-glow',
             }).addTo(group);
           }
 
@@ -1163,9 +1163,9 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             interactive: false,
             bubblingMouseEvents: false,
             className: [
-              'pk-case-polygon',
-              `pk-case-polygon--${layer.id}`,
-              selected ? 'pk-case-polygon--selected' : '',
+              'sp-case-polygon',
+              `sp-case-polygon--${layer.id}`,
+              selected ? 'sp-case-polygon--selected' : '',
             ]
               .filter(Boolean)
               .join(' '),
@@ -1235,7 +1235,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         // A pending point looks like the pin it will become once saved. It is
         // decorative only: taps still fall through to the map in draw mode.
         const draftPoint: MapFeature = {
-          id: 'pk-draft-point',
+          id: 'sp-draft-point',
           type: 'point',
           name: 'Titik baru',
           color: 'clay',
@@ -1278,7 +1278,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             lineJoin: 'round',
             interactive: false,
             bubblingMouseEvents: false,
-            className: 'pk-draft-casing',
+            className: 'sp-draft-casing',
           }).addTo(group);
           L.polygon(latlngs, {
             pane: PANES.draft.name,
@@ -1292,7 +1292,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             dashArray: '9 8',
             interactive: false,
             bubblingMouseEvents: false,
-            className: 'pk-draft-shape pk-draft-shape--area',
+            className: 'sp-draft-shape sp-draft-shape--area',
           }).addTo(group);
         } else {
           L.polyline(latlngs, {
@@ -1304,7 +1304,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             lineJoin: 'round',
             interactive: false,
             bubblingMouseEvents: false,
-            className: 'pk-draft-casing',
+            className: 'sp-draft-casing',
           }).addTo(group);
           L.polyline(latlngs, {
             pane: PANES.draft.name,
@@ -1316,7 +1316,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
             dashArray: '9 8',
             interactive: false,
             bubblingMouseEvents: false,
-            className: 'pk-draft-shape',
+            className: 'sp-draft-shape',
           }).addTo(group);
         }
       }
@@ -1344,7 +1344,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         lineCap: 'round',
         interactive: false,
         bubblingMouseEvents: false,
-        className: 'pk-draft-preview-line',
+        className: 'sp-draft-preview-line',
       });
       const previewClosing =
         isPolygon && coordinates.length >= 2
@@ -1357,7 +1357,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
               lineCap: 'round',
               interactive: false,
               bubblingMouseEvents: false,
-              className: 'pk-draft-preview-closing',
+              className: 'sp-draft-preview-closing',
             })
           : null;
       const previewCursor = L.circleMarker([0, 0], {
@@ -1371,7 +1371,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(
         fillOpacity: 0.95,
         interactive: false,
         bubblingMouseEvents: false,
-        className: 'pk-draft-preview-cursor',
+        className: 'sp-draft-preview-cursor',
       });
       const previewGhost = L.marker([0, 0], {
         icon: createGhostHandleIcon(coordinates.length + 1, colorHex),

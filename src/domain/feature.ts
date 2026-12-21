@@ -39,33 +39,33 @@ export const FEATURE_COLORS: Record<FeatureColor, FeatureColorStyle> = {
   // (see src/styles/global.css). Leaflet/SVG resolve them natively.
   forest: {
     label: 'Hijau hutan',
-    hex: 'var(--pk-feature-forest)',
-    soft: 'var(--pk-feature-forest-soft)',
+    hex: 'var(--sp-feature-forest)',
+    soft: 'var(--sp-feature-forest-soft)',
   },
   ocean: {
     label: 'Biru laut',
-    hex: 'var(--pk-feature-ocean)',
-    soft: 'var(--pk-feature-ocean-soft)',
+    hex: 'var(--sp-feature-ocean)',
+    soft: 'var(--sp-feature-ocean-soft)',
   },
   clay: {
     label: 'Terakota',
-    hex: 'var(--pk-feature-clay)',
-    soft: 'var(--pk-feature-clay-soft)',
+    hex: 'var(--sp-feature-clay)',
+    soft: 'var(--sp-feature-clay-soft)',
   },
   amber: {
     label: 'Kuning tanah',
-    hex: 'var(--pk-feature-amber)',
-    soft: 'var(--pk-feature-amber-soft)',
+    hex: 'var(--sp-feature-amber)',
+    soft: 'var(--sp-feature-amber-soft)',
   },
   plum: {
     label: 'Ungu',
-    hex: 'var(--pk-feature-plum)',
-    soft: 'var(--pk-feature-plum-soft)',
+    hex: 'var(--sp-feature-plum)',
+    soft: 'var(--sp-feature-plum-soft)',
   },
   slate: {
     label: 'Batu sabak',
-    hex: 'var(--pk-feature-slate)',
-    soft: 'var(--pk-feature-slate-soft)',
+    hex: 'var(--sp-feature-slate)',
+    soft: 'var(--sp-feature-slate-soft)',
   },
 };
 

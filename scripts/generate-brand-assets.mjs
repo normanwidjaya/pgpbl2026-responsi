@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PetaKerja — brand asset generator
+ * Spatiora · brand asset generator
  * ==========================================================================
  * Reproduces every brand file in assets/, public/ and docs/brand/ from a
  * single vector source (the "Pin Peta Lipat" logomark).
@@ -86,7 +86,7 @@ const FONT_FILES = {
 };
 
 /* ----------------------------------------------------------------------------
- * 2. Mark geometry — all coordinates live in a 1024 x 1024 field
+ * 2. Mark geometry · all coordinates live in a 1024 x 1024 field
  * ------------------------------------------------------------------------- */
 const n = (v) => (Math.round(v * 100) / 100).toString();
 
@@ -178,7 +178,7 @@ const ROUTE_MAIN = [
 ];
 const NODES_MAIN = [0, 2, 3];
 
-// Compact route for small/adaptive canvases — stays inside the 66dp safe circle.
+// Compact route for small/adaptive canvases · stays inside the 66dp safe circle.
 const ROUTE_FG = [
   [330, 742],
   [388, 748],
@@ -235,7 +235,7 @@ function iconContentSvg({ uid, route = ROUTE_MAIN, nodes = NODES_MAIN, scale = 1
 function tileSvg({
   rounded = true,
   size = 1024,
-  uid = "pk",
+  uid = "sp",
   contentScale = 1,
   route = ROUTE_MAIN,
   nodes = NODES_MAIN,
@@ -419,7 +419,7 @@ function brandBoardHtml() {
   ).join("");
   const sizesHtml = sizes
     .map(
-      (s) => `<div class="sz"><img src="${mark}" width="${s}" height="${s}" alt="PetaKerja ${s}px" style="width:${s}px;height:${s}px"/><span>${s}</span></div>`
+      (s) => `<div class="sz"><img src="${mark}" width="${s}" height="${s}" alt="Spatiora ${s}px" style="width:${s}px;height:${s}px"/><span>${s}</span></div>`
     )
     .join("");
 
@@ -557,14 +557,14 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
 
   <div class="top">
     <div class="top-left">
-      <img src="${mark}" width="42" height="42" alt="PetaKerja mark"/>
+      <img src="${mark}" width="42" height="42" alt="Spatiora mark"/>
       <div>
-        <div class="top-word">PetaKerja</div>
+        <div class="top-word">Spatiora</div>
         <div class="top-sub mono">Field Mapping Studio</div>
       </div>
     </div>
     <div class="top-right">
-      <span class="mono"><span class="dot"></span>Brand Sheet — 01</span>
+      <span class="mono"><span class="dot"></span>Brand Sheet · 01</span>
       <span class="mono">v1.0 · 2026</span>
     </div>
   </div>
@@ -586,11 +586,11 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
         <span class="mono">Logomark &amp; App Icon</span>
       </div>
       <div class="hero-main">
-        <div class="icon-frame"><img src="${icon}" alt="PetaKerja app icon"/></div>
+        <div class="icon-frame"><img src="${icon}" alt="Spatiora app icon"/></div>
         <div>
-          <div class="hero-word">PetaKerja</div>
-          <div class="hero-tag">Peta yang bekerja.</div>
-          <p class="hero-desc">Ruang kerja pemetaan lapangan yang tenang — catat temuan, susun rute, dan bagikan peta yang benar-benar bekerja.</p>
+          <div class="hero-word">Spatiora</div>
+          <div class="hero-tag">Pemetaan lapangan dalam satu ruang kerja.</div>
+          <p class="hero-desc">Spatiora membantu mencatat titik, menyusun rute, dan membagikan peta bersama tim.</p>
         </div>
       </div>
       <div class="hero-coords">
@@ -608,17 +608,17 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
     </div>
 
     <div class="intro">
-      <div class="eyebrow"><span class="num">01</span> — Makna</div>
+      <div class="eyebrow"><span class="num">01</span> · Makna</div>
       <h2>Pin yang dilipat<br/>dari peta.</h2>
-      <p class="lead">PetaKerja adalah ruang kerja pemetaan lapangan: tempat catatan, titik, dan rute berubah menjadi peta yang bisa dipakai bersama.</p>
+      <p class="lead">Spatiora adalah ruang kerja pemetaan lapangan: tempat catatan, titik, dan rute berubah menjadi peta yang bisa dipakai bersama.</p>
       <p class="body">Logomark-nya adalah pin lokasi yang terbuat dari selembar peta lipat. Tiga panel kertas dengan lipatan vertikal mengingatkan pada peta lipat buku lapangan; lingkaran limau dengan titik tanah liat di tengahnya adalah titik tujuan. Garis rute bersimpul limau menuntun dari kiri bawah ke ujung pin, sementara kontur tipis menjaga lanskap tetap hadir tanpa berisik.</p>
       <div class="anatomy">
-        <img src="${mark}" alt="PetaKerja logomark"/>
+        <img src="${mark}" alt="Spatiora logomark"/>
         <ul>
-          <li><span class="k">A</span><span><b>Pin kertas lipat</b> — penanda lokasi; tiga panel peta.</span></li>
-          <li><span class="k">B</span><span><b>Titik tujuan</b> — limau &amp; tanah liat; fokus pertama mata.</span></li>
-          <li><span class="k">C</span><span><b>Rute &amp; simpul</b> — perjalanan menuju titik.</span></li>
-          <li><span class="k">D</span><span><b>Kontur</b> — lanskap tenang di latar.</span></li>
+          <li><span class="k">A</span><span><b>Pin kertas lipat</b> · penanda lokasi; tiga panel peta.</span></li>
+          <li><span class="k">B</span><span><b>Titik tujuan</b> · limau &amp; tanah liat; fokus pertama mata.</span></li>
+          <li><span class="k">C</span><span><b>Rute &amp; simpul</b> · perjalanan menuju titik.</span></li>
+          <li><span class="k">D</span><span><b>Kontur</b> · lanskap tenang di latar.</span></li>
         </ul>
       </div>
     </div>
@@ -626,14 +626,14 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
 
   <div class="mid">
     <div class="panel">
-      <div class="panel-head"><div class="eyebrow"><span class="num">02</span> — Palet Warna</div><div class="idx">HEX / PERAN</div></div>
+      <div class="panel-head"><div class="eyebrow"><span class="num">02</span> · Palet Warna</div><div class="idx">HEX / PERAN</div></div>
       <h3>Hutan dalam, kertas hangat.</h3>
       <div class="swatches">${swatchHtml}</div>
       <div class="neutrals">${neutralHtml}</div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="eyebrow"><span class="num">03</span> — Tipografi</div><div class="idx">WORDMARK &amp; UI</div></div>
-      <div class="type-word">PetaKerja</div>
+      <div class="panel-head"><div class="eyebrow"><span class="num">03</span> · Tipografi</div><div class="idx">WORDMARK &amp; UI</div></div>
+      <div class="type-word">Spatiora</div>
       <div class="type-sub"><b>Plus Jakarta Sans</b><span>Display &amp; antarmuka · ExtraBold 800 / Bold 700 / SemiBold 600 / Medium 500</span></div>
       <div class="rule"></div>
       <div class="type-mono">7.7956° S · 110.3695° E</div>
@@ -644,7 +644,7 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
 
   <div class="bot">
     <div class="panel">
-      <div class="panel-head"><div class="eyebrow"><span class="num">04</span> — Ukuran &amp; Penggunaan</div><div class="idx">16 → 96 PX</div></div>
+      <div class="panel-head"><div class="eyebrow"><span class="num">04</span> · Ukuran &amp; Penggunaan</div><div class="idx">16 → 96 PX</div></div>
       <h3>Tetap terbaca di 32 px.</h3>
       <div class="sizebox">${sizesHtml}</div>
       <div class="usage">
@@ -655,7 +655,7 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="eyebrow"><span class="num">05</span> — Aset &amp; Integrasi</div><div class="idx">NATIVE · WEB</div></div>
+      <div class="panel-head"><div class="eyebrow"><span class="num">05</span> · Aset &amp; Integrasi</div><div class="idx">NATIVE · WEB</div></div>
       <h3>Satu sumber, semua kanal.</h3>
       <div class="inwild">
         <div class="wild"><div class="round"><img src="${bg}" alt=""/><img src="${fg}" alt="Adaptive icon"/></div><span>Adaptive</span></div>
@@ -687,7 +687,7 @@ body{font-family:'PJS','Segoe UI',sans-serif;color:${C.ink};-webkit-font-smoothi
   </div>
 
   <div class="foot">
-    <span class="mono">PetaKerja — Brand Sheet 01 · v1.0 · 2026</span>
+    <span class="mono">Spatiora · Brand Sheet 01 · v1.0 · 2026</span>
     <div class="right">
       <div class="swatch-dots">${SWATCHES.map((s) => `<i style="background:${s.hex}"></i>`).join("")}</div>
       <span class="mono">Regenerate: node scripts/generate-brand-assets.mjs</span>
@@ -721,17 +721,17 @@ body{width:1200px;height:630px;background:${C.forest};color:${C.cream};font-fami
   ${HILLS.map((h) => h.bases.map((base) => `<path d="${blobPath({ ...h, base: base * 0.92, cx: h.cx, cy: h.cy - 40 })}"/>`).join("")).join("")}
 </svg>
 <div class="wrap">
-  <div class="top"><span class="pill">Peta yang bekerja.</span><span class="mono">Field Mapping Studio · PetaKerja</span></div>
+  <div class="top"><span class="pill">Ruang kerja pemetaan lapangan.</span><span class="mono">Field Mapping Studio · Spatiora</span></div>
   <div class="main">
     <div class="icon"><img src="${mark}" alt=""/></div>
     <div>
-      <div class="word">PetaKerja</div>
-      <div class="tag">Peta yang bekerja.</div>
-      <div class="desc">Ruang kerja pemetaan lapangan — catat titik, susun rute, dan bagikan peta bersama tim.</div>
+      <div class="word">Spatiora</div>
+      <div class="tag">Pemetaan lapangan dalam satu ruang kerja.</div>
+      <div class="desc">Spatiora membantu mencatat titik, menyusun rute, dan membagikan peta bersama tim.</div>
     </div>
   </div>
   <div class="foot">
-    <span class="mono">Peta + Kerja — pin lipat, rute, kontur</span>
+    <span class="mono">Pin lipat, rute, kontur</span>
     <div class="dots">${SWATCHES.map((s) => `<i style="background:${s.hex}"></i>`).join("")}</div>
   </div>
 </div></body></html>`;
@@ -762,8 +762,8 @@ async function main() {
   const markSvg = tileSvg({
     rounded: true,
     size: 512,
-    uid: "pk-mark",
-    title: "PetaKerja",
+    uid: "sp-mark",
+    title: "Spatiora",
     desc: "Pin lokasi kertas lipat berwarna krem pada ubin hijau hutan, dengan lensa limau, titik tanah liat, rute bersimpul, dan garis kontur.",
   });
   fs.writeFileSync(path.join(ASSETS, "brand-mark.svg"), `<?xml version="1.0" encoding="UTF-8"?>\n${markSvg}\n`);
@@ -810,10 +810,10 @@ async function main() {
 
   // --- web manifest ----------------------------------------------------------
   const manifest = {
-    name: "PetaKerja",
-    short_name: "PetaKerja",
+    name: "Spatiora Ruang Kerja Pemetaan",
+    short_name: "Spatiora",
     description:
-      "Ruang kerja pemetaan lapangan: catat titik, susun rute, dan bagikan peta yang bekerja.",
+      "Ruang kerja pemetaan lapangan untuk mencatat titik, menggambar garis, dan menandai area.",
     lang: "id",
     start_url: "/",
     scope: "/",
@@ -890,8 +890,8 @@ async function main() {
   }
   const manifestCheck = JSON.parse(fs.readFileSync(path.join(PUBLIC, "manifest.webmanifest"), "utf8"));
   const manifestOk =
-    manifestCheck.name === "PetaKerja" &&
-    manifestCheck.short_name === "PetaKerja" &&
+    manifestCheck.name === "Spatiora Ruang Kerja Pemetaan" &&
+    manifestCheck.short_name === "Spatiora" &&
     manifestCheck.theme_color === "#19654F" &&
     manifestCheck.background_color === "#F2EFE6" &&
     manifestCheck.display === "standalone" &&

@@ -54,7 +54,7 @@ test.describe('Tampilan peta: tema terang/gelap', () => {
 
     await expect(html).toHaveAttribute('data-theme', 'dark');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:theme:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:theme:v1')),
     ).toBe('dark');
     await expect(page.getByTestId('theme-option-dark')).toHaveAttribute(
       'aria-checked',
@@ -95,7 +95,7 @@ test.describe('Tampilan peta: tema terang/gelap', () => {
     await press(page.getByTestId('theme-option-light'), touch);
     await expect(html).toHaveAttribute('data-theme', 'light');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:theme:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:theme:v1')),
     ).toBe('light');
     await press(page.getByTestId('map-appearance-done'), touch);
     await expect(dialog).toBeHidden();
@@ -118,7 +118,7 @@ test.describe('Tampilan peta: tema terang/gelap', () => {
     // Nothing saved yet: the OS/browser preference is used and NOT persisted.
     await expect(html).toHaveAttribute('data-theme', 'dark');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:theme:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:theme:v1')),
     ).toBeNull();
 
     // A live system change is followed while no explicit choice exists.
@@ -136,7 +136,7 @@ test.describe('Tampilan peta: tema terang/gelap', () => {
     await gotoApp(page);
     await expect(html).toHaveAttribute('data-theme', 'light');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:theme:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:theme:v1')),
     ).toBe('light');
   });
 });
@@ -221,13 +221,13 @@ test.describe('Tampilan peta: citra satelit', () => {
       page.getByTestId('basemap-option-satellite'),
     ).toHaveAttribute('aria-checked', 'true');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:basemap:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:basemap:v1')),
     ).toBe('satellite');
 
     // Camera and user overlays survive the tile swap.
     await expect(map).toHaveAttribute('data-zoom', '16');
-    await expect(page.locator('.pk-pin')).toHaveCount(2);
-    await expect(page.locator('.pk-hit')).toHaveCount(3);
+    await expect(page.locator('.sp-pin')).toHaveCount(2);
+    await expect(page.locator('.sp-hit')).toHaveCount(3);
     await expect(map).toHaveAttribute('data-feature-count', '5');
 
     // Closing the dialog keeps the chosen basemap; reload restores it.
@@ -261,7 +261,7 @@ test.describe('Tampilan peta: citra satelit', () => {
       page.locator('.leaflet-control-attribution'),
     ).not.toContainText('Esri');
     expect(
-      await page.evaluate(() => localStorage.getItem('petakerja:basemap:v1')),
+      await page.evaluate(() => localStorage.getItem('spatiora:basemap:v1')),
     ).toBe('streets');
     expect(pageErrors).toEqual([]);
   });

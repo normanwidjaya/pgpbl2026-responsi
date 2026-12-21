@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import type { MapFeature } from '../src/domain/feature';
 
-export const STORAGE_KEY = 'petakerja:features:v1';
+export const STORAGE_KEY = 'spatiora:features:v1';
 export const SCREENSHOT_DIR = 'docs/screenshots';
 
 const at = (iso: string) => Date.parse(iso);
@@ -210,7 +210,7 @@ export async function pressHitPath(
 ): Promise<void> {
   const point = await page.evaluate((id) => {
     const element = document.querySelector(
-      `.pk-hit[data-feature-id="${CSS.escape(id)}"]`,
+      `.sp-hit[data-feature-id="${CSS.escape(id)}"]`,
     );
     if (!element || !(element instanceof SVGGeometryElement)) return null;
     const length = element.getTotalLength();
@@ -252,7 +252,7 @@ export async function pressCasePolygon(
 ): Promise<void> {
   const point = await page.evaluate((id) => {
     const element = document.querySelector(
-      `.pk-case-polygon[data-case-polygon="${CSS.escape(id)}"]`,
+      `.sp-case-polygon[data-case-polygon="${CSS.escape(id)}"]`,
     );
     if (!element || !(element instanceof SVGGeometryElement)) return null;
     const length = element.getTotalLength();

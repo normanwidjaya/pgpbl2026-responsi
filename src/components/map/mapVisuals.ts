@@ -9,7 +9,7 @@ import {
 import type { DraftGeometry } from './types';
 
 /**
- * Presentation helpers for the PetaKerja map.
+ * Presentation helpers for the Spatiora map.
  *
  * Everything in this file is pure with respect to the DOM: icons are built from
  * palette hex values, numbers and static SVG only. User-provided text (feature
@@ -84,10 +84,10 @@ function buildPinMarkup(colorHex: string, selected: boolean): string {
   const outlineWidth = selected ? 3.1 : 2.6;
 
   return [
-    `<span class="pk-pin__visual" style="--pk-color:${colorHex}">`,
-    '<svg class="pk-pin__svg" viewBox="0 0 44 56" aria-hidden="true" focusable="false">',
-    `<path class="pk-pin__outline" d="${PIN_OUTLINE_PATH}" fill="${colorHex}" stroke="#FFFEFA" stroke-width="${outlineWidth}" stroke-linejoin="round"/>`,
-    '<ellipse class="pk-pin__gloss" cx="16.6" cy="13.6" rx="5.6" ry="3.2" fill="#FFFFFF" opacity="0.22" transform="rotate(-28 16.6 13.6)"/>',
+    `<span class="sp-pin__visual" style="--sp-color:${colorHex}">`,
+    '<svg class="sp-pin__svg" viewBox="0 0 44 56" aria-hidden="true" focusable="false">',
+    `<path class="sp-pin__outline" d="${PIN_OUTLINE_PATH}" fill="${colorHex}" stroke="#FFFEFA" stroke-width="${outlineWidth}" stroke-linejoin="round"/>`,
+    '<ellipse class="sp-pin__gloss" cx="16.6" cy="13.6" rx="5.6" ry="3.2" fill="#FFFFFF" opacity="0.22" transform="rotate(-28 16.6 13.6)"/>',
     `<circle cx="22" cy="20" r="${dotRadius}" fill="#FAF5E7" stroke="rgba(13,59,47,0.10)" stroke-width="1"/>`,
     ring,
     '</svg>',
@@ -109,12 +109,12 @@ export function createPinIcon(
   const size = selected ? PIN_SELECTED_SIZE : PIN_BASE_SIZE;
 
   const control = interactive
-    ? `<button type="button" class="pk-pin__button">${buildPinMarkup(color.hex, selected)}</button>`
-    : `<span class="pk-pin__button pk-pin__button--static" aria-hidden="true">${buildPinMarkup(color.hex, selected)}</span>`;
+    ? `<button type="button" class="sp-pin__button">${buildPinMarkup(color.hex, selected)}</button>`
+    : `<span class="sp-pin__button sp-pin__button--static" aria-hidden="true">${buildPinMarkup(color.hex, selected)}</span>`;
 
   return L.divIcon({
-    className: selected ? 'pk-pin pk-pin--selected' : 'pk-pin',
-    html: `<span class="pk-pin__shell">${control}</span>`,
+    className: selected ? 'sp-pin sp-pin--selected' : 'sp-pin',
+    html: `<span class="sp-pin__shell">${control}</span>`,
     iconSize: [size.width, size.height],
     iconAnchor: [size.anchorX, size.anchorY],
   });
@@ -125,22 +125,22 @@ function buildDraftHandleMarkup(
   colorHex: string,
   variant: 'vertex' | 'last' | 'ghost',
 ): string {
-  const classes = ['pk-draft-handle'];
-  if (variant === 'last') classes.push('pk-draft-handle--last');
-  if (variant === 'ghost') classes.push('pk-draft-handle--ghost');
-  if (label >= 100) classes.push('pk-draft-handle--wide');
+  const classes = ['sp-draft-handle'];
+  if (variant === 'last') classes.push('sp-draft-handle--last');
+  if (variant === 'ghost') classes.push('sp-draft-handle--ghost');
+  if (label >= 100) classes.push('sp-draft-handle--wide');
   return [
-    `<span class="${classes.join(' ')}" style="--pk-color:${colorHex}" aria-hidden="true">`,
-    `<span class="pk-draft-handle__label">${label}</span>`,
+    `<span class="${classes.join(' ')}" style="--sp-color:${colorHex}" aria-hidden="true">`,
+    `<span class="sp-draft-handle__label">${label}</span>`,
     '</span>',
   ].join('');
 }
 
 function draftHandleIcon(html: string, variant: 'vertex' | 'last' | 'ghost'): L.DivIcon {
   const size = DRAFT_HANDLE_ICON_SIZE;
-  const classNames = ['pk-draft-handle-icon'];
-  if (variant === 'last') classNames.push('pk-draft-handle-icon--last');
-  if (variant === 'ghost') classNames.push('pk-draft-handle-icon--ghost');
+  const classNames = ['sp-draft-handle-icon'];
+  if (variant === 'last') classNames.push('sp-draft-handle-icon--last');
+  if (variant === 'ghost') classNames.push('sp-draft-handle-icon--ghost');
   return L.divIcon({
     className: classNames.join(' '),
     html,

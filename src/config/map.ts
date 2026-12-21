@@ -31,7 +31,7 @@ export interface BasemapDefinition {
 export const BASEMAP_IDS: readonly BasemapId[] = ['streets', 'satellite'];
 export const DEFAULT_BASEMAP_ID: BasemapId = 'streets';
 /** localStorage key used to remember the user's basemap choice. */
-export const BASEMAP_STORAGE_KEY = 'petakerja:basemap:v1';
+export const BASEMAP_STORAGE_KEY = 'spatiora:basemap:v1';
 
 const streetTileUrl =
   envStreetTileUrl || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';

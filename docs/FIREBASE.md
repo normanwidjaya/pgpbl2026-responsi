@@ -1,6 +1,6 @@
-# Firebase Realtime Database untuk PetaKerja
+# Firebase Realtime Database untuk Spatiora
 
-Panduan ini menjelaskan cara menghubungkan PetaKerja ke **Firebase Realtime
+Panduan ini menjelaskan cara menghubungkan Spatiora ke **Firebase Realtime
 Database (RTDB)**, cara menguji sinkronisasi nyata dengan **Emulator Suite**,
 dan hal-hal yang wajib diperhatikan sebelum dipakai di produksi.
 
@@ -32,9 +32,9 @@ Mode dipilih **otomatis saat aplikasi berjalan**, hanya dari environment:
 
 | Kondisi environment | Mode | Penyimpanan | `connected` |
 | --- | --- | --- | --- |
-| `EXPO_PUBLIC_FIREBASE_DATABASE_URL` kosong **dan** host emulator kosong | `local` | AsyncStorage (`localStorage` di web), key `petakerja:features:v1` | selalu `false` |
+| `EXPO_PUBLIC_FIREBASE_DATABASE_URL` kosong **dan** host emulator kosong | `local` | AsyncStorage (`localStorage` di web), key `spatiora:features:v1` | selalu `false` |
 | `EXPO_PUBLIC_FIREBASE_DATABASE_URL` terisi | `firebase` | RTDB `features/{id}` | dari `.info/connected` |
-| Hanya `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST` terisi | `firebase` | Emulator RTDB (URL cadangan `http://127.0.0.1:9000?ns=demo-petakerja`) | dari `.info/connected` |
+| Hanya `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST` terisi | `firebase` | Emulator RTDB (URL cadangan `http://127.0.0.1:9000?ns=demo-spatiora`) | dari `.info/connected` |
 
 Poin penting:
 
@@ -88,17 +88,17 @@ Copy-Item .env.example .env
 Contoh `.env` minimal (hanya URL database):
 
 ```env
-EXPO_PUBLIC_FIREBASE_DATABASE_URL=https://petakerja-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app
+EXPO_PUBLIC_FIREBASE_DATABASE_URL=https://spatiora-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app
 ```
 
 Contoh lengkap (semua opsional terisi):
 
 ```env
 EXPO_PUBLIC_FIREBASE_API_KEY=AIza...
-EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=petakerja-xxxxx.firebaseapp.com
-EXPO_PUBLIC_FIREBASE_DATABASE_URL=https://petakerja-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app
-EXPO_PUBLIC_FIREBASE_PROJECT_ID=petakerja-xxxxx
-EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=petakerja-xxxxx.appspot.com
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=spatiora-xxxxx.firebaseapp.com
+EXPO_PUBLIC_FIREBASE_DATABASE_URL=https://spatiora-xxxxx-default-rtdb.asia-southeast1.firebasedatabase.app
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=spatiora-xxxxx
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=spatiora-xxxxx.appspot.com
 EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=1234567890
 EXPO_PUBLIC_FIREBASE_APP_ID=1:1234567890:web:abcdef123456
 ```
@@ -305,7 +305,7 @@ interface FeatureRepository {
 
 | Aspek | Mode lokal | Mode Firebase |
 | --- | --- | --- |
-| Sumber `features` | AsyncStorage key `petakerja:features:v1` | RTDB `features/{id}` |
+| Sumber `features` | AsyncStorage key `spatiora:features:v1` | RTDB `features/{id}` |
 | `connected` | selalu `false` | nilai `.info/connected` (boolean) |
 | Sinkronisasi antar tab/perangkat | tidak (hanya tab yang sama lewat event repo) | ya, realtime via `onValue` |
 | `subscribe` pertama | memuat storage sekali, lalu emit; listener berikutnya mendapat snapshot cache secara sinkron | `onValue` pada `features` dan `.info/connected` |
@@ -349,7 +349,7 @@ Hal lain yang perlu diketahui:
 ## 7. Menguji dengan Emulator
 
 Emulator memungkinkan verifikasi sinkronisasi RTDB **tanpa kredensial
-Firebase asli**. Kita memakai project demo `demo-petakerja` (tidak pernah
+Firebase asli**. Kita memakai project demo `demo-spatiora` (tidak pernah
 menyentuh layanan Google).
 
 ### Prasyarat
@@ -366,7 +366,7 @@ menyentuh layanan Google).
 Terminal A (PowerShell), dari root project:
 
 ```powershell
-npx --yes firebase-tools@15.39.0 emulators:start --only database --project demo-petakerja
+npx --yes firebase-tools@15.39.0 emulators:start --only database --project demo-spatiora
 ```
 
 Jika memakai JDK selain default:
@@ -374,7 +374,7 @@ Jika memakai JDK selain default:
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-23'
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
-npx --yes firebase-tools@15.39.0 emulators:start --only database --project demo-petakerja
+npx --yes firebase-tools@15.39.0 emulators:start --only database --project demo-spatiora
 ```
 
 Tunggu hingga muncul `Realtime Database emulator ... http://127.0.0.1:9000`.
@@ -392,7 +392,7 @@ EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000
 ```
 
 Dengan begitu `getFirebaseDatabase()` memakai URL cadangan
-`http://127.0.0.1:9000?ns=demo-petakerja` lalu memanggil
+`http://127.0.0.1:9000?ns=demo-spatiora` lalu memanggil
 `connectDatabaseEmulator(db, '127.0.0.1', 9000)`. Restart `npx expo start
 --web`, lalu buka **dua tab** aplikasi:
 
@@ -401,7 +401,7 @@ Dengan begitu `getFirebaseDatabase()` memakai URL cadangan
 3. Indikator koneksi di UI berubah menjadi "tersambung" (dari `.info/connected`).
 
 > Jika port emulator diubah di `firebase.json`, URL cadangan (port 9000) tidak
-> lagi cocok. Isi juga `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:<port>?ns=demo-petakerja`.
+> lagi cocok. Isi juga `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:<port>?ns=demo-spatiora`.
 
 ### Langkah 3 — integrasi otomatis
 
@@ -422,13 +422,13 @@ Env opsional untuk spec:
 | Variabel | Default | Keterangan |
 | --- | --- | --- |
 | `FIREBASE_DATABASE_EMULATOR_HOST` | `127.0.0.1:9000` | host[:port] emulator (boleh juga `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST`) |
-| `FIREBASE_EMULATOR_DATABASE_URL` | URL cadangan `?ns=demo-petakerja` | mis. `http://127.0.0.1:9000?ns=demo-petakerja-default-rtdb` untuk menguji instance yang memakai rules dari `firebase.json` |
+| `FIREBASE_EMULATOR_DATABASE_URL` | URL cadangan `?ns=demo-spatiora` | mis. `http://127.0.0.1:9000?ns=demo-spatiora-default-rtdb` untuk menguji instance yang memakai rules dari `firebase.json` |
 
 Contoh menguji namespace yang memakai rules:
 
 ```powershell
 $env:FIREBASE_EMULATOR_INTEGRATION = '1'
-$env:FIREBASE_EMULATOR_DATABASE_URL = 'http://127.0.0.1:9000?ns=demo-petakerja-default-rtdb'
+$env:FIREBASE_EMULATOR_DATABASE_URL = 'http://127.0.0.1:9000?ns=demo-spatiora-default-rtdb'
 npx vitest run src/data/__tests__/firebaseRepository.emulator.integration.test.ts
 ```
 
@@ -444,7 +444,7 @@ bertahan setelah reload. Spec ini tidak ikut `npm run test:e2e` biasa.
 
 # Terminal B: build web dengan env emulator (env di-inline saat build)
 $env:EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST = '127.0.0.1:9000'
-$env:EXPO_PUBLIC_FIREBASE_PROJECT_ID = 'demo-petakerja'
+$env:EXPO_PUBLIC_FIREBASE_PROJECT_ID = 'demo-spatiora'
 npx expo export --platform web --output-dir dist-firebase
 npx expo serve dist-firebase --port 8083
 
@@ -455,24 +455,24 @@ $env:E2E_NO_WEBSERVER = '1'
 npx playwright test e2e/firebase.spec.ts --project=mobile
 ```
 
-Tes ini memakai namespace fallback `?ns=demo-petakerja` (terbuka, tanpa rules).
+Tes ini memakai namespace fallback `?ns=demo-spatiora` (terbuka, tanpa rules).
 Untuk verifikasi aturan sendiri, gunakan pemeriksaan unit/integrasi pada
-Langkah 3 dengan namespace `demo-petakerja-default-rtdb`, atau arahkan
+Langkah 3 dengan namespace `demo-spatiora-default-rtdb`, atau arahkan
 `EXPO_PUBLIC_FIREBASE_DATABASE_URL` ke instance tersebut saat membangun UI.
 
 ### Catatan namespace emulator
 
 Firebase CLI memuat `firebase/database.rules.json` ke instance default
-`<project>-default-rtdb` (`demo-petakerja-default-rtdb`). Saat emulator
-berjalan, instance lain seperti `demo-petakerja` juga dapat diakses, tetapi
+`<project>-default-rtdb` (`demo-spatiora-default-rtdb`). Saat emulator
+berjalan, instance lain seperti `demo-spatiora` juga dapat diakses, tetapi
 **tidak memakai rules dari `firebase.json`** (memakai perilaku default
 emulator). Karena itu:
 
-- URL cadangan `?ns=demo-petakerja` cocok untuk **verifikasi sinkronisasi**
+- URL cadangan `?ns=demo-spatiora` cocok untuk **verifikasi sinkronisasi**
   (tulis/baca/hapus realtime) tanpa mengisi URL apa pun.
 - Untuk **menguji isi `database.rules.json`** (termasuk `.indexOn` dan root
-  false), arahkan ke `?ns=demo-petakerja-default-rtdb`:
-  `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:9000?ns=demo-petakerja-default-rtdb`
+  false), arahkan ke `?ns=demo-spatiora-default-rtdb`:
+  `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:9000?ns=demo-spatiora-default-rtdb`
   (plus `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000`).
 - Saat memakai project asli, namespace diambil dari URL database Anda; cukup
   isi `EXPO_PUBLIC_FIREBASE_DATABASE_URL` dan deploy rules ke project tersebut.
@@ -482,7 +482,7 @@ emulator). Karena itu:
 Di Emulator UI (`http://127.0.0.1:4000` → Realtime Database) atau lewat REST:
 
 ```powershell
-curl.exe "http://127.0.0.1:9000/features.json?ns=demo-petakerja"
+curl.exe "http://127.0.0.1:9000/features.json?ns=demo-spatiora"
 ```
 
 ---
@@ -537,12 +537,12 @@ mudah dipakai untuk praktikum/demo. Sebelum produksi:
 | `Cannot parse Firebase url` | `EXPO_PUBLIC_FIREBASE_DATABASE_URL` harus berupa URL `https://...` yang benar (atau `http://127.0.0.1:9000?ns=...` untuk emulator). Pesan muncul lewat `onError`/reject saat repository dipakai, bukan saat import. |
 | `connected` lama `false` | Cek jaringan & URL database. Saat emulator belum berjalan, `connected` tetap `false`; setelah emulator hidup listener reconnect dan menjadi `true`. Di mode lokal selalu `false` (normal). |
 | Fitur tidak muncul di UI setelah ditulis dari tempat lain | Bentuk data tidak valid → dilewati normalizer. Cocokkan dengan [bagian 5](#5-bentuk-data-di-rtdb). Periksa juga Rules. |
-| Fitur lokal hilang setelah mode Firebase aktif | Draf lokal dan RTDB terpisah; data lokal tetap di `localStorage` dengan key `petakerja:features:v1` tetapi tidak dibaca di mode Firebase. Tidak ada migrasi otomatis. |
+| Fitur lokal hilang setelah mode Firebase aktif | Draf lokal dan RTDB terpisah; data lokal tetap di `localStorage` dengan key `spatiora:features:v1` tetapi tidak dibaca di mode Firebase. Tidak ada migrasi otomatis. |
 | Emulator gagal: `no longer supports Java version before 25` | `firebase-tools` terbaru butuh Java 25+. Pakai `firebase-tools@15.39.0` dengan Java 21+ (set `JAVA_HOME`), atau pasang JDK 25. |
 | Emulator gagal: `Java version before 21` | `firebase-tools` v15 butuh Java 21+. Gunakan JDK 23/25 atau `firebase-tools@14.x` dengan JDK 17+. |
-| Port 9000 terpakai | Ubah `emulators.database.port` di `firebase.json`; set `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:<port>` **dan** `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:<port>?ns=demo-petakerja` (URL cadangan hanya untuk port 9000). |
-| Data draf lokal rusak | Tidak crash: dianggap kosong, lalu ditimpa pada penyimpanan berikutnya. Jika perlu, bersihkan `localStorage` key `petakerja:features:v1`. |
-| Ingin reset total data lokal | Hapus key `petakerja:features:v1` di DevTools → Application → Local Storage, atau panggil `localStorage.removeItem('petakerja:features:v1')`. |
+| Port 9000 terpakai | Ubah `emulators.database.port` di `firebase.json`; set `EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:<port>` **dan** `EXPO_PUBLIC_FIREBASE_DATABASE_URL=http://127.0.0.1:<port>?ns=demo-spatiora` (URL cadangan hanya untuk port 9000). |
+| Data draf lokal rusak | Tidak crash: dianggap kosong, lalu ditimpa pada penyimpanan berikutnya. Jika perlu, bersihkan `localStorage` key `spatiora:features:v1`. |
+| Ingin reset total data lokal | Hapus key `spatiora:features:v1` di DevTools → Application → Local Storage, atau panggil `localStorage.removeItem('spatiora:features:v1')`. |
 
 ---
 

@@ -23,14 +23,14 @@ const FIREBASE_ENV_NAMES = [
 ] as const;
 
 const DATABASE_URL =
-  'https://demo-petakerja-default-rtdb.asia-southeast1.firebasedatabase.app';
+  'https://demo-spatiora-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 const FULL_ENV = {
   EXPO_PUBLIC_FIREBASE_API_KEY: 'api-key-123',
-  EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: 'demo-petakerja.firebaseapp.com',
+  EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: 'demo-spatiora.firebaseapp.com',
   EXPO_PUBLIC_FIREBASE_DATABASE_URL: DATABASE_URL,
-  EXPO_PUBLIC_FIREBASE_PROJECT_ID: 'demo-petakerja',
-  EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET: 'demo-petakerja.appspot.com',
+  EXPO_PUBLIC_FIREBASE_PROJECT_ID: 'demo-spatiora',
+  EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET: 'demo-spatiora.appspot.com',
   EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: '1234567890',
   EXPO_PUBLIC_FIREBASE_APP_ID: '1:1234567890:web:abcdef',
 } as const;
@@ -111,13 +111,13 @@ describe('readFirebaseConfig', () => {
     const config = readFirebaseConfig(FULL_ENV);
 
     expect(config.configured).toBe(true);
-    expect(config.projectId).toBe('demo-petakerja');
+    expect(config.projectId).toBe('demo-spatiora');
     expect(config.options).toEqual({
       databaseURL: DATABASE_URL,
       apiKey: 'api-key-123',
-      authDomain: 'demo-petakerja.firebaseapp.com',
-      projectId: 'demo-petakerja',
-      storageBucket: 'demo-petakerja.appspot.com',
+      authDomain: 'demo-spatiora.firebaseapp.com',
+      projectId: 'demo-spatiora',
+      storageBucket: 'demo-spatiora.appspot.com',
       messagingSenderId: '1234567890',
       appId: '1:1234567890:web:abcdef',
     });
@@ -145,7 +145,7 @@ describe('readFirebaseConfig', () => {
   });
 
   it('prefers an explicit database URL when the emulator is enabled', () => {
-    const explicit = 'https://demo-petakerja-default-rtdb.firebaseio.com';
+    const explicit = 'https://demo-spatiora-default-rtdb.firebaseio.com';
     const config = readFirebaseConfig({
       EXPO_PUBLIC_FIREBASE_DATABASE_URL: explicit,
       EXPO_PUBLIC_FIREBASE_DATABASE_EMULATOR_HOST: 'http://localhost:9001/',
@@ -182,11 +182,11 @@ describe('readFirebaseConfig', () => {
 
   it('reports the project id even while in local mode (not a secret)', () => {
     const config = readFirebaseConfig({
-      EXPO_PUBLIC_FIREBASE_PROJECT_ID: 'demo-petakerja',
+      EXPO_PUBLIC_FIREBASE_PROJECT_ID: 'demo-spatiora',
     });
 
     expect(config.configured).toBe(false);
-    expect(config.projectId).toBe('demo-petakerja');
+    expect(config.projectId).toBe('demo-spatiora');
   });
 });
 
@@ -232,7 +232,7 @@ describe('Expo env bridge', () => {
     expect(isFirebaseConfigured()).toBe(false);
 
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_DATABASE_URL', ` ${DATABASE_URL} `);
-    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-petakerja');
+    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-spatiora');
 
     expect(readExpoPublicFirebaseEnv().EXPO_PUBLIC_FIREBASE_DATABASE_URL).toBe(
       ` ${DATABASE_URL} `,
@@ -240,7 +240,7 @@ describe('Expo env bridge', () => {
     expect(isFirebaseConfigured()).toBe(true);
     const config = readFirebaseConfig();
     expect(config.databaseURL).toBe(DATABASE_URL);
-    expect(config.projectId).toBe('demo-petakerja');
+    expect(config.projectId).toBe('demo-spatiora');
   });
 
   it('does not enable Firebase when the real env is blank', () => {

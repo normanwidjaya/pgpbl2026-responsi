@@ -47,7 +47,7 @@ const FIREBASE_ENV_NAMES = [
 ] as const;
 
 const DATABASE_URL =
-  'https://demo-petakerja-default-rtdb.asia-southeast1.firebasedatabase.app';
+  'https://demo-spatiora-default-rtdb.asia-southeast1.firebasedatabase.app';
 const API_KEY = 'super-secret-api-key-value';
 
 const feature: PointFeature = {
@@ -132,7 +132,7 @@ describe('getStorageInfo / mode selection with Firebase env', () => {
 
   it('reports projectId without leaking apiKey or the database URL', () => {
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_DATABASE_URL', DATABASE_URL);
-    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-petakerja');
+    vi.stubEnv('EXPO_PUBLIC_FIREBASE_PROJECT_ID', 'demo-spatiora');
     vi.stubEnv('EXPO_PUBLIC_FIREBASE_API_KEY', API_KEY);
 
     const info = getStorageInfo();
@@ -140,7 +140,7 @@ describe('getStorageInfo / mode selection with Firebase env', () => {
     expect(info).toEqual({
       mode: 'firebase',
       isFirebaseConfigured: true,
-      projectId: 'demo-petakerja',
+      projectId: 'demo-spatiora',
       emulator: false,
       isLocalDraft: false,
     });
@@ -190,7 +190,7 @@ describe('getRepository singleton', () => {
 
     await repository.upsert(feature);
     expect(snapshots.at(-1)).toEqual({ features: [feature], connected: false });
-    expect(memory.store.has('petakerja:features:v1')).toBe(true);
+    expect(memory.store.has('spatiora:features:v1')).toBe(true);
 
     await repository.remove(feature.id);
     expect(snapshots.at(-1)).toEqual({ features: [], connected: false });

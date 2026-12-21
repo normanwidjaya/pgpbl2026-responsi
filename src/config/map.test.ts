@@ -62,7 +62,7 @@ describe('basemap registry', () => {
       basemaps.streets,
     );
 
-    expect(BASEMAP_STORAGE_KEY).toBe('petakerja:basemap:v1');
+    expect(BASEMAP_STORAGE_KEY).toBe('spatiora:basemap:v1');
   });
 
   it('keeps the legacy mapConfig tile fields pointed at the street basemap', () => {

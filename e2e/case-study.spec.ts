@@ -36,9 +36,9 @@ test('contoh kasus Banjir Sukoharjo: lapisan, detail, deep link, dan data penggu
   await expect(map).toHaveAttribute('data-case-polygon-count', '447');
   await expect(map).toHaveAttribute('data-case-layer-count', '1');
   await expect(map).toHaveAttribute('data-case-visible-layers', 'genangan');
-  await expect(page.locator('.pk-case-polygon--genangan')).toHaveCount(447);
-  await expect(page.locator('.pk-case-polygon--pertanian')).toHaveCount(0);
-  await expect(page.locator('.pk-case-polygon--permukiman')).toHaveCount(0);
+  await expect(page.locator('.sp-case-polygon--genangan')).toHaveCount(447);
+  await expect(page.locator('.sp-case-polygon--pertanian')).toHaveCount(0);
+  await expect(page.locator('.sp-case-polygon--permukiman')).toHaveCount(0);
   await expect(page).toHaveURL(CASE_STUDY_URL);
 
   // Headline figures are computed from the generated shapefile dataset.
@@ -82,7 +82,7 @@ test('contoh kasus Banjir Sukoharjo: lapisan, detail, deep link, dan data penggu
     'data-case-visible-layers',
     'genangan|pertanian',
   );
-  await expect(page.locator('.pk-case-polygon--pertanian')).toHaveCount(408);
+  await expect(page.locator('.sp-case-polygon--pertanian')).toHaveCount(408);
   await expect(page.getByTestId('case-layer-toggle-pertanian')).toHaveAttribute(
     'aria-checked',
     'true',
@@ -92,7 +92,7 @@ test('contoh kasus Banjir Sukoharjo: lapisan, detail, deep link, dan data penggu
   await press(page.getByTestId('case-layer-toggle-permukiman'), touch);
   await expect(map).toHaveAttribute('data-case-polygon-count', '918');
   await expect(map).toHaveAttribute('data-case-layer-count', '3');
-  await expect(page.locator('.pk-case-polygon--permukiman')).toHaveCount(63);
+  await expect(page.locator('.sp-case-polygon--permukiman')).toHaveCount(63);
 
   // Return to the flood-only view so every hit target belongs to genangan.
   await press(page.getByTestId('case-layer-toggle-pertanian'), touch);
@@ -117,10 +117,10 @@ test('contoh kasus Banjir Sukoharjo: lapisan, detail, deep link, dan data penggu
     'data-case-selected',
     'genangan:genangan-230',
   );
-  await expect(page.locator('.pk-case-polygon--selected')).toHaveCount(1);
+  await expect(page.locator('.sp-case-polygon--selected')).toHaveCount(1);
   await expect(
     page.locator(
-      '.pk-case-polygon--selected[data-case-polygon="genangan-230"]',
+      '.sp-case-polygon--selected[data-case-polygon="genangan-230"]',
     ),
   ).toHaveCount(1);
 
@@ -139,14 +139,14 @@ test('contoh kasus Banjir Sukoharjo: lapisan, detail, deep link, dan data penggu
   await press(page.getByTestId('case-detail-back'), touch);
   await expect(page.getByTestId('case-study-panel')).toBeVisible();
   await expect(map).toHaveAttribute('data-case-selected', '');
-  await expect(page.locator('.pk-case-polygon--selected')).toHaveCount(0);
+  await expect(page.locator('.sp-case-polygon--selected')).toHaveCount(0);
 
   // --- Back to "Objek saya": demo layers disappear, drafts are untouched ----
   await page.getByTestId('workspace-tab-mine').scrollIntoViewIfNeeded();
   await press(page.getByTestId('workspace-tab-mine'), touch);
   await expect(page.getByTestId('feature-list')).toBeVisible();
   await expect(map).toHaveAttribute('data-case-polygon-count', '0');
-  await expect(page.locator('.pk-case-polygon')).toHaveCount(0);
+  await expect(page.locator('.sp-case-polygon')).toHaveCount(0);
   await expect(page).not.toHaveURL(/kasus=/);
   expect(await readStoredFeatures(page)).toEqual(storedBefore);
 

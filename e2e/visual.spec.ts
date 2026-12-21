@@ -22,8 +22,8 @@ test.describe('Visual previews', () => {
     await gotoApp(page);
 
     await expect(page.getByTestId('feature-list')).toBeVisible();
-    await expect(page.locator('.pk-pin')).toHaveCount(2);
-    await expect(page.locator('.pk-hit')).toHaveCount(3);
+    await expect(page.locator('.sp-pin')).toHaveCount(2);
+    await expect(page.locator('.sp-hit')).toHaveCount(3);
     await page.waitForTimeout(800);
 
     const name = testInfo.project.name;
@@ -130,7 +130,7 @@ test.describe('Visual previews', () => {
     await pressMapAt(page, 0.66, 0.52, touch);
     await expect(page.getByTestId('draw-progress')).toContainText('3 titik · siap');
     await expect(
-      page.locator('.pk-draft-handle:not(.pk-draft-handle--ghost)'),
+      page.locator('.sp-draft-handle:not(.sp-draft-handle--ghost)'),
     ).toHaveCount(3);
     if (!touch) {
       // Desktop-only hover preview: move the mouse to complete the dashed

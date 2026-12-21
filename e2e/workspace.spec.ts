@@ -60,7 +60,7 @@ test('point, polyline, polygon: create, edit, persist, delete', async ({
     '1 titik ditambahkan',
   );
   await expect(page.getByTestId('draw-finish')).toBeEnabled();
-  await expect(page.locator('.pk-pin')).toHaveCount(1);
+  await expect(page.locator('.sp-pin')).toHaveCount(1);
 
   // The form is optional to fill in, not optional to dismiss: closing it
   // returns to the pending point without saving anything.
@@ -91,8 +91,8 @@ test('point, polyline, polygon: create, edit, persist, delete', async ({
   expect(stored[0].coordinate.latitude).toBeLessThan(-7.75);
   expect(stored[0].coordinate.longitude).toBeGreaterThan(110.36);
   expect(stored[0].coordinate.longitude).toBeLessThan(110.4);
-  await expect(page.locator('.pk-pin')).toHaveCount(1);
-  await expect(page.locator('.pk-pin')).toHaveAttribute('data-selected', 'true');
+  await expect(page.locator('.sp-pin')).toHaveCount(1);
+  await expect(page.locator('.sp-pin')).toHaveAttribute('data-selected', 'true');
 
   // --- 2. Polyline ---------------------------------------------------------
   await press(page.getByTestId('detail-back'), touch);
@@ -127,7 +127,7 @@ test('point, polyline, polygon: create, edit, persist, delete', async ({
   expect(line.coordinates).toHaveLength(3);
   expect(line.color).toBe('forest');
   await expect(page.getByTestId('feature-detail').getByText('Panjang')).toBeVisible();
-  await expect(page.locator('.pk-hit')).toHaveCount(1);
+  await expect(page.locator('.sp-hit')).toHaveCount(1);
 
   // --- 3. Polygon ----------------------------------------------------------
   await press(page.getByTestId('detail-back'), touch);
@@ -153,8 +153,8 @@ test('point, polyline, polygon: create, edit, persist, delete', async ({
   expect(polygon.color).toBe('ocean');
   await expect(page.getByTestId('feature-detail').getByText('Luas', { exact: true })).toBeVisible();
   await expect(page.getByTestId('feature-detail').getByText('Keliling', { exact: true })).toBeVisible();
-  await expect(page.locator('.pk-hit')).toHaveCount(2);
-  await expect(page.locator('.pk-pin')).toHaveCount(1);
+  await expect(page.locator('.sp-hit')).toHaveCount(2);
+  await expect(page.locator('.sp-pin')).toHaveCount(1);
 
   // --- 4. Reload: local drafts survive ------------------------------------
   await gotoApp(page);
@@ -240,7 +240,7 @@ test('point, polyline, polygon: create, edit, persist, delete', async ({
   await expect(confirmDialog).toBeHidden();
   await expect(page.getByTestId('feature-list')).toBeVisible();
   await expectStoredCount(page, 2);
-  await expect(page.locator('.pk-pin')).toHaveCount(0);
+  await expect(page.locator('.sp-pin')).toHaveCount(0);
   await expect(page.getByText('Titik 1', { exact: true })).toHaveCount(0);
 
   // --- 8. Deletion and rename persist after reload -------------------------
@@ -401,15 +401,15 @@ test('map selection, fit, geolocation and seeded rendering', async ({
   await seedLocalFeatures(page, DEMO_FEATURES);
   await gotoApp(page);
 
-  await expect(page.locator('.pk-pin')).toHaveCount(2);
-  await expect(page.locator('.pk-hit')).toHaveCount(3);
+  await expect(page.locator('.sp-pin')).toHaveCount(2);
+  await expect(page.locator('.sp-hit')).toHaveCount(3);
 
   // Pin activation selects the point without firing a background map click.
   const pinButton = page.getByRole('button', { name: 'Pilih objek: Titik 0 KM UGM' });
   await expect(pinButton).toBeVisible();
   await press(pinButton, touch);
   await expect(page.getByTestId('detail-name')).toHaveText('Titik 0 KM UGM');
-  await expect(page.locator('.pk-pin[data-selected="true"]')).toHaveCount(1);
+  await expect(page.locator('.sp-pin[data-selected="true"]')).toHaveCount(1);
 
   // Back, then select the line through its wide hit path (still at zoom 14,
   // so the whole seeded dataset is in view).
